@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Monitor → Settings: roles, the history's length and the centre's
- * address for GitHub. Site managers only.
+ * Plugin Monitor → Settings: the user's language, roles, the history's
+ * length and the centre's address for GitHub. Site managers only.
  *
  * @package Plugin_Monitor
  */
@@ -32,6 +32,12 @@ class Plugin_Monitor_Settings_Page {
 			'sanitize_callback' => array( 'Plugin_Monitor_Settings', 'sanitize_retention' ),
 			'default'           => Plugin_Monitor_Settings::RETENTION_DEFAULT,
 		);
+		$language = array(
+			'type'              => 'string',
+			'sanitize_callback' => array( 'Plugin_Monitor_Language', 'sanitize' ),
+			'default'           => '',
+		);
+		register_setting( self::GROUP, Plugin_Monitor_Language::KEY, $language );
 		register_setting( self::GROUP, Plugin_Monitor_Roles::OPTION, $roles );
 		register_setting( self::GROUP, Plugin_Monitor_Settings::RETENTION, $retention );
 	}

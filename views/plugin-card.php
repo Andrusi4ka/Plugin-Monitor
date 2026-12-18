@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		/* translators: %s: version. */
 		echo esc_html( sprintf( __( 'Latest version: %s', 'plugin-monitor' ), $plugin->latest_version ) );
 		?>
-		<span class="plugin-monitor-muted"><?php echo Plugin_Monitor_Labels::ago( $plugin->latest_checked ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></span>
+		<span class="plugin-monitor-muted"><?php echo Plugin_Monitor_Time::ago( $plugin->latest_checked ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></span>
 	<?php endif; ?>
 </p>
 <ul class="plugin-monitor-list">

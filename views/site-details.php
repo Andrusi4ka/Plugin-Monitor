@@ -14,9 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="plugin-monitor-card">
 	<dl class="plugin-monitor-facts">
 		<dt><?php esc_html_e( 'Last contact', 'plugin-monitor' ); ?></dt>
-		<dd><?php echo Plugin_Monitor_Labels::ago( $site->last_seen ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></dd>
+		<dd><?php echo Plugin_Monitor_Time::ago( $site->last_seen ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></dd>
 		<dt><?php esc_html_e( 'Added', 'plugin-monitor' ); ?></dt>
-		<dd><?php echo Plugin_Monitor_Labels::ago( $site->first_seen ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></dd>
+		<dd><?php echo Plugin_Monitor_Time::ago( $site->first_seen ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></dd>
 		<dt><?php esc_html_e( 'WordPress', 'plugin-monitor' ); ?></dt>
 		<dd><?php echo esc_html( $site->wp_version ); ?></dd>
 		<dt><?php esc_html_e( 'PHP', 'plugin-monitor' ); ?></dt>
@@ -46,7 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					?>
 				</td>
 				<td>
-					<?php echo Plugin_Monitor_Labels::ago( $installation->version_changed ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?>
+					<?php echo Plugin_Monitor_Time::ago( $installation->version_changed ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?>
 					<?php if ( '' !== $installation->previous_version ) : ?>
 						<span class="plugin-monitor-muted">
 							<?php

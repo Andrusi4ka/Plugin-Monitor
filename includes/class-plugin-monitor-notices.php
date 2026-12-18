@@ -21,6 +21,15 @@ class Plugin_Monitor_Notices {
 	}
 
 	/**
+	 * After saving the settings: WordPress's own notice is in its language.
+	 */
+	public static function settings() {
+		if ( get_settings_errors( 'general' ) ) {
+			wp_admin_notice( __( 'Saved.', 'plugin-monitor' ), array( 'type' => 'success', 'dismissible' => true ) );
+		}
+	}
+
+	/**
 	 * @return array
 	 */
 	private static function good() {

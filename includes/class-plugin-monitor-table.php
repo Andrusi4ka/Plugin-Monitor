@@ -73,7 +73,11 @@ abstract class Plugin_Monitor_Table extends WP_List_Table {
 	protected function display_tablenav( $which ) {
 		echo '<div class="tablenav ' . esc_attr( $which ) . '">';
 		$this->extra_tablenav( $which );
-		$this->pagination( $which );
+		Plugin_Monitor_Paging_Texts::around(
+			function () use ( $which ) {
+				$this->pagination( $which );
+			}
+		);
 		echo '<br class="clear"></div>';
 	}
 

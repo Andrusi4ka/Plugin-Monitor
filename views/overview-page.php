@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php foreach ( $sites as $site ) : ?>
 						<li>
 							<a href="<?php echo esc_url( plugin_monitor_admin_url( Plugin_Monitor_Sites_Page::SLUG, array( 'site' => (int) $site->id ) ) ); ?>"><?php echo esc_html( Plugin_Monitor_Labels::host( $site->url ) ); ?></a>
-							<span class="plugin-monitor-muted"><?php echo Plugin_Monitor_Labels::ago( $site->last_seen ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></span>
+							<span class="plugin-monitor-muted"><?php echo Plugin_Monitor_Time::ago( $site->last_seen ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there. ?></span>
 						</li>
 					<?php endforeach; ?>
 				</ul>

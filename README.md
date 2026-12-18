@@ -30,7 +30,7 @@ Keep a backup of the site's database: the secret key is only there, and the beac
 
 ## Settings
 
-Under **Plugin Monitor → Settings**, choose which roles may see the sites, plugins and history, and how long events are kept. Only administrators change settings, ignore sites or start updates.
+Under **Plugin Monitor → Settings**, choose which roles may see the sites, plugins and history, and how long events are kept. Every user also chooses the plugin's language there: English, Ukrainian, or the same as WordPress. Only administrators change settings, ignore sites or start updates.
 
 ## What is stored
 

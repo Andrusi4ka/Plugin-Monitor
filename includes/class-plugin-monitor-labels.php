@@ -87,39 +87,33 @@ class Plugin_Monitor_Labels {
 	}
 
 	/**
+	 * @param string $role Role name.
+	 * @param string $name Its label, for a role that is not one of the usual.
+	 * @return string
+	 */
+	public static function role( $role, $name ) {
+		$usual = array(
+			'administrator' => __( 'Administrator', 'plugin-monitor' ),
+			'editor'        => __( 'Editor', 'plugin-monitor' ),
+			'author'        => __( 'Author', 'plugin-monitor' ),
+			'contributor'   => __( 'Contributor', 'plugin-monitor' ),
+			'subscriber'    => __( 'Subscriber', 'plugin-monitor' ),
+			'customer'      => __( 'Customer', 'plugin-monitor' ),
+			'shop_manager'  => __( 'Shop manager', 'plugin-monitor' ),
+		);
+		return isset( $usual[ $role ] ) ? $usual[ $role ] : $name;
+	}
+
+	/**
 	 * @param string $json The "access" column.
 	 * @return string "Administrator: 2, Editor: 3".
 	 */
 	public static function access( $json ) {
 		$out = array();
 		foreach ( (array) json_decode( $json, true ) as $role => $users ) {
-			$out[] = ucfirst( str_replace( array( '_', '-' ), ' ', $role ) ) . ': ' . number_format_i18n( $users );
+			$out[] = self::role( $role, ucfirst( str_replace( array( '_', '-' ), ' ', $role ) ) ) . ': ' . number_format_i18n( $users );
 		}
 		return implode( ', ', $out );
-	}
-
-	/**
-	 * A time as HTML: how long ago, the exact moment in the tooltip.
-	 *
-	 * @param string|null $datetime From a table (UTC).
-	 * @return string Safe HTML.
-	 */
-	public static function ago( $datetime ) {
-		if ( ! $datetime ) {
-			return '—';
-		}
-		$time = strtotime( $datetime . ' UTC' );
-		/* translators: %s: e.g. "2 hours". */
-		$text = sprintf( __( '%s ago', 'plugin-monitor' ), human_time_diff( $time ) );
-		return '<time datetime="' . esc_attr( gmdate( 'c', $time ) ) . '" title="' . esc_attr( self::moment( $datetime ) ) . '">' . esc_html( $text ) . '</time>';
-	}
-
-	/**
-	 * @param string $datetime From a table (UTC).
-	 * @return string In this site's time zone and format.
-	 */
-	public static function moment( $datetime ) {
-		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $datetime . ' UTC' ) );
 	}
 
 	/**

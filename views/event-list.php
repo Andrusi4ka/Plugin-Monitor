@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php
 				$user = Plugin_Monitor_Labels::event_user( $event );
 				echo '—' === $user ? '' : esc_html( $user . ' · ' );
-				echo Plugin_Monitor_Labels::ago( $event->happened_at ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there.
+				echo Plugin_Monitor_Time::ago( $event->happened_at ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there.
 				?>
 			</span>
 		</li>

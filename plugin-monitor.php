@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Plugin Monitor
  * Description:       Shows on which sites your own plugins are installed, their versions, and who updated what and when. The sites report by themselves.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -22,13 +22,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLUGIN_MONITOR_VERSION', '0.1.0' );
+define( 'PLUGIN_MONITOR_VERSION', '0.2.0' );
 define( 'PLUGIN_MONITOR_FILE', __FILE__ );
 define( 'PLUGIN_MONITOR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLUGIN_MONITOR_URL', plugin_dir_url( __FILE__ ) );
 
 require_once PLUGIN_MONITOR_DIR . 'includes/functions.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-schema.php';
+require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-language.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-settings.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-roles.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-keys.php';
@@ -51,6 +52,8 @@ require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-github.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-site-query.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-event-query.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-labels.php';
+require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-time.php';
+require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-paging-texts.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-form.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-actions.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-remote.php';
@@ -65,6 +68,7 @@ require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-settings-page.p
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-updates.php';
 
 Plugin_Monitor_Schema::init();
+Plugin_Monitor_Language::init();
 Plugin_Monitor_Roles::init();
 Plugin_Monitor_Rest::init();
 Plugin_Monitor_Schedule::init();

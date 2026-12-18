@@ -68,6 +68,8 @@ class Test_Plugin_Monitor_Center extends Plugin_Monitor_TestCase {
 		global $wpdb;
 		$this->send( $this->signal() );
 		Plugin_Monitor_Address::file();
+		$user = self::factory()->user->create();
+		update_user_meta( $user, Plugin_Monitor_Language::KEY, 'uk' );
 		define( 'WP_UNINSTALL_PLUGIN', 'plugin-monitor/plugin-monitor.php' );
 		// The real tables, not the test suite's temporary ones.
 		remove_filter( 'query', array( $this, '_drop_temporary_tables' ) );
@@ -75,6 +77,7 @@ class Test_Plugin_Monitor_Center extends Plugin_Monitor_TestCase {
 		require PLUGIN_MONITOR_DIR . 'uninstall.php';
 		$this->assertSame( array(), $wpdb->get_col( "SHOW TABLES LIKE '%plugin\\_monitor\\_%'" ) );
 		$this->assertSame( array(), $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '%plugin\\_monitor%'" ) );
+		$this->assertSame( '', get_user_meta( $user, Plugin_Monitor_Language::KEY, true ) );
 		Plugin_Monitor_Schema::maybe_upgrade();
 		$this->assertTrue( Plugin_Monitor_Schema::is_installed() );
 	}

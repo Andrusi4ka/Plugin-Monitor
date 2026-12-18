@@ -60,7 +60,7 @@ class Plugin_Monitor_Events_Table extends Plugin_Monitor_Table {
 	}
 
 	protected function column_happened_at( $event ) {
-		return esc_html( Plugin_Monitor_Labels::moment( $event->happened_at ) );
+		return esc_html( Plugin_Monitor_Time::moment( $event->happened_at ) );
 	}
 
 	protected function column_site( $event ) {

@@ -72,10 +72,10 @@ class Plugin_Monitor_Sites_Table extends Plugin_Monitor_Table {
 	}
 
 	protected function column_first_seen( $site ) {
-		return Plugin_Monitor_Labels::ago( $site->first_seen );
+		return Plugin_Monitor_Time::ago( $site->first_seen );
 	}
 
 	protected function column_last_seen( $site ) {
-		return Plugin_Monitor_Labels::ago( $site->last_seen );
+		return Plugin_Monitor_Time::ago( $site->last_seen );
 	}
 }

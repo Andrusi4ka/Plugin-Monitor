@@ -28,8 +28,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	// Plugin Update Checker's notes.
 	delete_site_option( 'external_updates-plugin-monitor' );
 
-	// Per user: the version whose "What's new" they have seen.
+	// Per user: the version whose "What's new" they have seen, and the language.
 	delete_metadata( 'user', 0, 'plugin_monitor_seen_version', '', true );
+	delete_metadata( 'user', 0, 'plugin_monitor_language', '', true );
 
 	if ( ! is_multisite() ) {
 		$uninstall_site();

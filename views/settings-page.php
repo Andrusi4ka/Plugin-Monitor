@@ -16,13 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap plugin-monitor">
 	<h1><?php esc_html_e( 'Plugin Monitor settings', 'plugin-monitor' ); ?></h1>
-	<?php settings_errors(); ?>
+	<?php Plugin_Monitor_Notices::settings(); ?>
 	<form method="post" action="options.php" data-plugin-monitor-unsaved>
 		<?php
 		settings_fields( Plugin_Monitor_Settings_Page::GROUP );
+		plugin_monitor_view( 'settings-language' );
 		plugin_monitor_view( 'settings-roles', compact( 'roles', 'allowed' ) );
 		plugin_monitor_view( 'settings-history' );
-		submit_button();
+		submit_button( __( 'Save changes', 'plugin-monitor' ) );
 		?>
 	</form>
 	<?php plugin_monitor_view( 'settings-connection', compact( 'public_key', 'address_file' ) ); ?>

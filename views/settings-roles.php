@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<li>
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( Plugin_Monitor_Roles::OPTION ); ?>[]" value="<?php echo esc_attr( $role ); ?>" <?php checked( $full || in_array( $role, $allowed, true ) ); ?> <?php disabled( $full ); ?>>
-					<?php echo esc_html( translate_user_role( $data['name'] ) ); ?>
+					<?php echo esc_html( Plugin_Monitor_Labels::role( $role, translate_user_role( $data['name'] ) ) ); ?>
 				</label>
 				<?php if ( $full ) : ?>
 					<span class="plugin-monitor-tag"><?php esc_html_e( 'always', 'plugin-monitor' ); ?></span>
