@@ -22,7 +22,7 @@ class Plugin_Monitor_Remote_Actions {
 	public static function ask() {
 		Plugin_Monitor_Form::authorize( self::ASK );
 		$site   = self::site();
-		$reason = Plugin_Monitor_Remote::ask( $site, 'report', '', self::login() );
+		$reason = Plugin_Monitor_Remote::ask( $site, 'report' );
 		self::back( $site, '' === $reason ? 'asked' : $reason );
 	}
 
@@ -45,7 +45,7 @@ class Plugin_Monitor_Remote_Actions {
 		if ( function_exists( 'set_time_limit' ) ) {
 			set_time_limit( 180 );
 		}
-		$reason = Plugin_Monitor_Remote::ask( $site, 'update', $installation->slug, self::login() );
+		$reason = Plugin_Monitor_Remote::ask( $site, 'update', $installation->slug );
 		if ( in_array( $reason, array( '', 'not_reported' ), true ) ) {
 			return self::confirm( $site, $installation );
 		}
@@ -66,7 +66,6 @@ class Plugin_Monitor_Remote_Actions {
 				'plugin_id' => (int) $installation->plugin_id,
 				'old'       => $installation->version,
 				'new'       => $reason,
-				'user'      => self::login(),
 				'source'    => 'center',
 			)
 		);
@@ -90,7 +89,7 @@ class Plugin_Monitor_Remote_Actions {
 	 * @return string Key of the notice.
 	 */
 	private static function confirm( $site, $before ) {
-		$reason = Plugin_Monitor_Remote::ask( $site, 'report', '', self::login() );
+		$reason = Plugin_Monitor_Remote::ask( $site, 'report' );
 		$now    = self::installation( Plugin_Monitor_Site_Query::one( (int) $site->id ), (int) $before->plugin_id );
 		return '' === $reason && $now && version_compare( $now->version, $before->version, '>' ) ? 'updated' : 'unconfirmed';
 	}
@@ -114,13 +113,6 @@ class Plugin_Monitor_Remote_Actions {
 	private static function installation( $site, $plugin ) {
 		$found = wp_list_filter( $site->installations, array( 'plugin_id' => $plugin ) );
 		return $found ? reset( $found ) : null;
-	}
-
-	/**
-	 * @return string
-	 */
-	private static function login() {
-		return wp_get_current_user()->user_login;
 	}
 
 	/**

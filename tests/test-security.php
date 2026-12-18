@@ -74,12 +74,12 @@ class Test_Plugin_Monitor_Security extends Plugin_Monitor_TestCase {
 	}
 
 	public function test_a_bad_event_is_left_out_and_the_rest_stays() {
-		$good   = $this->event( 'activated', array( 'user' => '<script>x</script>ola', 'at' => time() + YEAR_IN_SECONDS ) );
+		$good   = $this->event( 'activated', array( 'role' => '<script>x</script>Ola', 'at' => time() + YEAR_IN_SECONDS ) );
 		$events = array( 'x', $this->event( 'site_added' ), $this->event( 'updated', array( 'plugin' => 'other' ) ), $this->event( 'updated', array( 'id' => '1' ) ), $good );
 		$this->assertSame( 200, $this->send( $this->signal( array( 'events' => $events ) ) )->get_status() );
 		$this->assertSame( array( 'site_added', 'activated' ), $this->types() );
 		$stored = $this->rows( 'events' )[1];
-		$this->assertStringNotContainsString( '<', $stored->user_login );
+		$this->assertMatchesRegularExpression( '/\A[a-z0-9_-]*\z/', $stored->user_role );
 		$this->assertLessThanOrEqual( gmdate( 'Y-m-d H:i:s' ), $stored->happened_at );
 	}
 

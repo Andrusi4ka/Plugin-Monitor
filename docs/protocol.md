@@ -27,14 +27,14 @@ The beacon checks it with the public key built into the plugin, and refuses an a
     { "slug": "success-screens", "name": "Success Screens", "version": "1.3.0", "status": "active", "access": { "administrator": 2, "editor": 3 } }
   ],
   "events": [
-    { "id": "UUID", "type": "updated", "plugin": "success-screens", "from": "1.2.0", "to": "1.3.0", "user": "admin", "source": "user", "at": 1797596800 }
+    { "id": "UUID", "type": "updated", "plugin": "success-screens", "from": "1.2.0", "to": "1.3.0", "role": "administrator", "source": "user", "at": 1797596800 }
   ]
 }
 ```
 
 - `sent_at` is in milliseconds, `at` in seconds. The state is always made anew when sending, also when trying again.
 - Plugin `status`: `active`, `inactive`, `deleted`. `access`: users per role who really have the plugin's capability, never names.
-- Event `type`: `installed`, `activated`, `deactivated`, `updated`, `deleted`; `source`: `user`, `auto`, `center`, `unknown`.
+- Event `type`: `installed`, `activated`, `deactivated`, `updated`, `deleted`; `source`: `user`, `auto`, `center`, `unknown`. `role`: that of the user, with the source `user`. Never a name: `user`, which beacon 1.0.0 sends, is dropped.
 - An event keeps its `id` until the centre has answered 200; the same `id` is stored once.
 - At most 30 plugins, 100 events, 64 KB.
 
@@ -55,11 +55,11 @@ The centre adds by itself `site_added`, `found`, `wp_changed`, `php_changed`, an
 `POST {site}/?rest_route=/relevant-beacon/v1/ask`
 
 ```json
-{ "site_id": "the site's own id", "plugin": "success-screens", "by": "ole", "time": 1797596821000, "purpose": "update", "signature": "base64" }
+{ "site_id": "the site's own id", "plugin": "success-screens", "by": "", "time": 1797596821000, "purpose": "update", "signature": "base64" }
 ```
 
 - `purpose`: `report` (send a signal now; `plugin` is empty) or `update` (install the plugin's latest release). There is nothing else.
-- `signature` is Ed25519 over these lines joined with `\n`: `plugin-monitor`, the purpose, `1`, `site_id`, `plugin`, `by`, `time`.
+- `signature` is Ed25519 over these lines joined with `\n`: `plugin-monitor`, the purpose, `1`, `site_id`, `plugin`, `by`, `time`. `by` is always empty (it once was a user name).
 - `time` in milliseconds: at most 10 minutes off, and later than that of the last request taken. So each request works once, and on one site only.
 - The request never says where to take a plugin from. The repository is written in the plugin itself; the file is `https://github.com/{repository}/releases/latest/download/{slug}.zip`.
 

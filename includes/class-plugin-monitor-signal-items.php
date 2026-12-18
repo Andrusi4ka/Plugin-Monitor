@@ -44,9 +44,11 @@ class Plugin_Monitor_Signal_Items {
 	}
 
 	/**
+	 * User names, which beacon 1.0.0 still sends, are not taken in.
+	 *
 	 * @param mixed $list    The "events" part.
 	 * @param array $plugins plugins(): an event is about one of them.
-	 * @return array[] uid, type, slug, old, new, user, source, at.
+	 * @return array[] uid, type, slug, old, new, role, source, at.
 	 */
 	public static function events( $list, $plugins ) {
 		$out = array();
@@ -64,7 +66,7 @@ class Plugin_Monitor_Signal_Items {
 				'slug'   => $slug,
 				'old'    => Plugin_Monitor_Signal::version( $row, 'from' ),
 				'new'    => Plugin_Monitor_Signal::version( $row, 'to' ),
-				'user'   => Plugin_Monitor_Signal::text( $row, 'user', 60 ),
+				'role'   => sanitize_key( Plugin_Monitor_Signal::text( $row, 'role', 60 ) ),
 				'source' => in_array( $source, Plugin_Monitor_Events::SOURCES, true ) ? $source : 'unknown',
 				'at'     => self::moment( isset( $row['at'] ) ? $row['at'] : null ),
 			);

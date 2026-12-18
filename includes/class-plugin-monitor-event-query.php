@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Plugin_Monitor_Event_Query {
 
 	/**
-	 * @param array $args site, plugin (ids), type, search (address or user),
+	 * @param array $args site, plugin (ids), type, search (address),
 	 *                    order, number, offset. All optional.
 	 * @return object[] Rows of "events" with url and plugin_name.
 	 */
@@ -49,7 +49,7 @@ class Plugin_Monitor_Event_Query {
 		}
 		if ( '' !== $args['search'] ) {
 			$like    = '%' . $wpdb->esc_like( $args['search'] ) . '%';
-			$where[] = $wpdb->prepare( '( s.url LIKE %s OR e.user_login LIKE %s )', $like, $like );
+			$where[] = $wpdb->prepare( 's.url LIKE %s', $like );
 		}
 		return ' FROM ' . Plugin_Monitor_Schema::table( 'events' ) . ' e JOIN ' . Plugin_Monitor_Schema::table( 'sites' ) . ' s ON s.id = e.site_id LEFT JOIN '
 			. Plugin_Monitor_Schema::table( 'plugins' ) . ' p ON p.id = e.plugin_id WHERE ' . implode( ' AND ', $where );

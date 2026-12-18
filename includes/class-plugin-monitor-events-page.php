@@ -34,7 +34,7 @@ class Plugin_Monitor_Events_Page {
 			array(
 				'title'  => __( 'Events', 'plugin-monitor' ),
 				'page'   => self::SLUG,
-				'search' => __( 'Search sites and users', 'plugin-monitor' ),
+				'search' => __( 'Search addresses', 'plugin-monitor' ),
 				'table'  => $table,
 			)
 		);

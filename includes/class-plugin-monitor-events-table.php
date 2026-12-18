@@ -21,7 +21,7 @@ class Plugin_Monitor_Events_Table extends Plugin_Monitor_Table {
 			'site'        => __( 'Site', 'plugin-monitor' ),
 			'plugin'      => __( 'Plugin', 'plugin-monitor' ),
 			'what'        => __( 'What', 'plugin-monitor' ),
-			'who'         => __( 'User', 'plugin-monitor' ),
+			'who'         => __( 'Who', 'plugin-monitor' ),
 		);
 	}
 
@@ -77,6 +77,6 @@ class Plugin_Monitor_Events_Table extends Plugin_Monitor_Table {
 	}
 
 	protected function column_who( $event ) {
-		return esc_html( Plugin_Monitor_Labels::event_user( $event ) );
+		return esc_html( Plugin_Monitor_Labels::event_by( $event ) );
 	}
 }

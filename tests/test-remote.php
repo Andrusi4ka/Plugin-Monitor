@@ -56,7 +56,7 @@ class Test_Plugin_Monitor_Remote extends Plugin_Monitor_TestCase {
 	}
 
 	private function updated_signal() {
-		$event = $this->event( 'updated', array( 'from' => '1.2.0', 'to' => '1.3.0', 'user' => 'ole', 'source' => 'center' ) );
+		$event = $this->event( 'updated', array( 'from' => '1.2.0', 'to' => '1.3.0', 'user' => 'ole', 'role' => '', 'source' => 'center' ) );
 		return $this->signal( array( 'plugins' => array( array( 'version' => '1.3.0' ) ), 'events' => array( $event ) ) );
 	}
 
@@ -64,7 +64,7 @@ class Test_Plugin_Monitor_Remote extends Plugin_Monitor_TestCase {
 		$this->assertSame( 'asked', $this->press( Plugin_Monitor_Remote_Actions::ASK ) );
 		list( $url, $body ) = $this->asked[0];
 		$this->assertSame( 'https://klient.no/?rest_route=/relevant-beacon/v1/ask', $url );
-		$this->assertSame( array( self::SITE, '', 'ole', 'report' ), array( $body['site_id'], $body['plugin'], $body['by'], $body['purpose'] ) );
+		$this->assertSame( array( self::SITE, '', '', 'report' ), array( $body['site_id'], $body['plugin'], $body['by'], $body['purpose'] ) );
 		$signed = function ( $purpose ) use ( $body ) {
 			$message = "plugin-monitor\n{$purpose}\n1\n{$body['site_id']}\n{$body['plugin']}\n{$body['by']}\n{$body['time']}";
 			return sodium_crypto_sign_verify_detached( base64_decode( $body['signature'] ), $message, base64_decode( Plugin_Monitor_Keys::public_key() ) );
@@ -85,7 +85,7 @@ class Test_Plugin_Monitor_Remote extends Plugin_Monitor_TestCase {
 		$this->assertSame( 'success-screens', $this->asked[0][1]['plugin'] );
 		$this->assertArrayNotHasKey( 'package', $this->asked[0][1] );
 		$event = Plugin_Monitor_Event_Query::items( array( 'type' => 'updated' ) )[0];
-		$this->assertSame( 'ole (from here)', Plugin_Monitor_Labels::event_user( $event ) );
+		$this->assertSame( 'from here', Plugin_Monitor_Labels::event_by( $event ) );
 	}
 
 	public function test_a_site_that_only_says_so_is_not_believed() {
@@ -99,7 +99,7 @@ class Test_Plugin_Monitor_Remote extends Plugin_Monitor_TestCase {
 		};
 		$this->assertSame( $expected, $this->press( Plugin_Monitor_Remote_Actions::UPDATE ) );
 		$event = Plugin_Monitor_Event_Query::items( array( 'type' => 'update_failed' ) )[0];
-		$this->assertSame( array( '1.2.0', $expected, 'ole' ), array( $event->old_value, $event->new_value, $event->user_login ) );
+		$this->assertSame( array( '1.2.0', $expected, 'center' ), array( $event->old_value, $event->new_value, $event->source ) );
 		$this->assertArrayHasKey( $expected, Plugin_Monitor_Notices::remote() );
 	}
 

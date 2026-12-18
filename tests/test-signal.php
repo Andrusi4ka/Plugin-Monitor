@@ -26,14 +26,22 @@ class Test_Plugin_Monitor_Signal extends Plugin_Monitor_TestCase {
 		$this->assertCount( 1, $this->rows( 'installations' ) );
 	}
 
-	public function test_an_update_names_the_user_and_both_versions() {
+	public function test_an_update_names_the_role_and_both_versions() {
 		$this->send( $this->signal() );
 		$event = $this->event( 'updated', array( 'from' => '1.2.0', 'to' => '1.3.0' ) );
 		$this->send( $this->signal( array( 'plugins' => array( array( 'version' => '1.3.0' ) ), 'events' => array( $event ) ) ) );
 		$this->assertSame( array( 'site_added', 'found', 'updated' ), $this->types() );
 		$stored = $this->rows( 'events' )[2];
-		$this->assertSame( array( 'admin', 'user', '1.2.0', '1.3.0' ), array( $stored->user_login, $stored->source, $stored->old_value, $stored->new_value ) );
+		$this->assertSame( array( 'administrator', 'user', '1.2.0', '1.3.0' ), array( $stored->user_role, $stored->source, $stored->old_value, $stored->new_value ) );
 		$this->assertSame( '1.2.0', $this->rows( 'installations' )[0]->previous_version );
+	}
+
+	public function test_a_name_an_older_beacon_sends_is_not_kept() {
+		$event = $this->event( 'activated', array( 'user' => 'ola-nordmann' ) );
+		unset( $event['role'] );
+		$this->send( $this->signal( array( 'events' => array( $event ) ) ) );
+		$this->assertStringNotContainsString( 'ola-nordmann', wp_json_encode( $this->rows( 'events' ) ) );
+		$this->assertSame( 'unknown', Plugin_Monitor_Labels::event_by( $this->rows( 'events' )[1] ) );
 	}
 
 	public function test_a_signal_sent_again_adds_its_event_once() {
@@ -47,7 +55,7 @@ class Test_Plugin_Monitor_Signal extends Plugin_Monitor_TestCase {
 		$this->send( $this->signal() );
 		$this->send( $this->signal( array( 'site' => array( 'wp_version' => '7.2', 'php_version' => '8.4' ), 'plugins' => array( array( 'version' => '1.3.0', 'status' => 'inactive' ) ) ) ) );
 		$this->assertSame( array( 'site_added', 'found', 'wp_changed', 'php_changed', 'updated', 'deactivated' ), $this->types() );
-		$this->assertSame( array( '', 'unknown' ), array( $this->rows( 'events' )[4]->user_login, $this->rows( 'events' )[4]->source ) );
+		$this->assertSame( array( '', 'unknown' ), array( $this->rows( 'events' )[4]->user_role, $this->rows( 'events' )[4]->source ) );
 	}
 
 	public function test_a_late_older_signal_does_not_turn_the_state_back() {

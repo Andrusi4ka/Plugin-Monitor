@@ -28,11 +28,10 @@ class Plugin_Monitor_Remote {
 	 * @param object $site    Row.
 	 * @param string $purpose "report" or "update".
 	 * @param string $plugin  Slug, for "update".
-	 * @param string $by      User name of who asks.
 	 * @return string '' when done, or why not: one of REASONS, "unreachable",
 	 *                "no_beacon" or "not_reported".
 	 */
-	public static function ask( $site, $purpose, $plugin, $by ) {
+	public static function ask( $site, $purpose, $plugin = '' ) {
 		$response = wp_safe_remote_post(
 			$site->url . '/?rest_route=' . self::ROUTE,
 			array(
@@ -41,7 +40,7 @@ class Plugin_Monitor_Remote {
 				'limit_response_size' => 8192,
 				'user-agent'          => 'Plugin-Monitor',
 				'headers'             => array( 'Content-Type' => 'application/json' ),
-				'body'                => wp_json_encode( self::request( $site->uid, $purpose, $plugin, $by ) ),
+				'body'                => wp_json_encode( self::request( $site->uid, $purpose, $plugin ) ),
 			)
 		);
 		return self::result( (int) wp_remote_retrieve_response_code( $response ), json_decode( wp_remote_retrieve_body( $response ), true ) );
@@ -51,14 +50,14 @@ class Plugin_Monitor_Remote {
 	 * @param string $site_id The site's own id: good for that site only.
 	 * @param string $purpose Purpose.
 	 * @param string $plugin  Slug.
-	 * @param string $by      User name.
 	 * @return array
 	 */
-	private static function request( $site_id, $purpose, $plugin, $by ) {
+	private static function request( $site_id, $purpose, $plugin ) {
 		$data    = array(
 			'site_id' => $site_id,
 			'plugin'  => $plugin,
-			'by'      => $by,
+			// Was a user name; part of the protocol, so it stays, empty.
+			'by'      => '',
 			'time'    => (int) round( microtime( true ) * 1000 ),
 		);
 		$message = implode( "\n", array_merge( array( self::PROTOCOL ), array_values( $data ) ) );

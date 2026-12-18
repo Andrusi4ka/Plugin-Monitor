@@ -102,7 +102,8 @@ class Test_Plugin_Monitor_Pages extends Plugin_Monitor_TestCase {
 		$a = $this->site( 'a.no' );
 		$this->send( $this->signal( array( 'events' => array( $this->event( 'activated', array( 'user' => 'ola' ) ) ) ) ) );
 		$this->assertSame( 2, Plugin_Monitor_Event_Query::count( array( 'site' => $a ) ) );
-		$this->assertSame( 1, Plugin_Monitor_Event_Query::count( array( 'search' => 'ola' ) ) );
+		$this->assertSame( 1, Plugin_Monitor_Event_Query::count( array( 'search' => 'klient', 'type' => 'activated' ) ) );
+		$this->assertSame( 0, Plugin_Monitor_Event_Query::count( array( 'search' => 'ola' ) ) );
 		$this->assertSame( 1, Plugin_Monitor_Event_Query::count( array( 'type' => 'activated' ) ) );
 		$this->assertSame( 'Success Screens', Plugin_Monitor_Event_Query::items( array( 'type' => 'activated' ) )[0]->plugin_name );
 	}
@@ -169,7 +170,7 @@ class Test_Plugin_Monitor_Pages extends Plugin_Monitor_TestCase {
 		$evil = '"><script>alert(1)</script>';
 		$id   = $this->site( 'a.no' );
 		Plugin_Monitor_Plugins::update( (int) Plugin_Monitor_Plugins::all()[0]->id, array( 'name' => $evil, 'latest_version' => '9' . $evil ) );
-		Plugin_Monitor_Events::add( $id, array( 'type' => 'updated', 'plugin_id' => Plugin_Monitor_Plugins::all()[0]->id, 'user' => $evil, 'old' => $evil ) );
+		Plugin_Monitor_Events::add( $id, array( 'type' => 'updated', 'plugin_id' => Plugin_Monitor_Plugins::all()[0]->id, 'role' => $evil, 'source' => 'user', 'old' => $evil ) );
 		$this->log_in();
 		$pages = array(
 			$this->page( 'Plugin_Monitor_Overview_Page' ),

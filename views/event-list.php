@@ -27,8 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</span>
 			<span class="plugin-monitor-muted">
 				<?php
-				$user = Plugin_Monitor_Labels::event_user( $event );
-				echo '—' === $user ? '' : esc_html( $user . ' · ' );
+				$by = Plugin_Monitor_Labels::event_by( $event );
+				echo '—' === $by ? '' : esc_html( $by . ' · ' );
 				echo Plugin_Monitor_Time::ago( $event->happened_at ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped there.
 				?>
 			</span>

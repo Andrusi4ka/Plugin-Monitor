@@ -39,7 +39,7 @@ abstract class Plugin_Monitor_TestCase extends WP_UnitTestCase {
 	}
 
 	protected function event( $type, $change = array() ) {
-		return $change + array( 'id' => wp_generate_uuid4(), 'type' => $type, 'plugin' => 'success-screens', 'user' => 'admin', 'source' => 'user', 'at' => time() );
+		return $change + array( 'id' => wp_generate_uuid4(), 'type' => $type, 'plugin' => 'success-screens', 'role' => 'administrator', 'source' => 'user', 'at' => time() );
 	}
 
 	protected function send( $signal, $token = self::TOKEN ) {

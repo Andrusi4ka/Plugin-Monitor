@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Plugin_Monitor_Schema {
 
-	const VERSION = '2';
+	const VERSION = '3';
 	const OPTION  = 'plugin_monitor_db_version';
 	const TABLES  = array( 'sites', 'plugins', 'installations', 'events' );
 
@@ -36,9 +36,21 @@ class Plugin_Monitor_Schema {
 		}
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		dbDelta( array( self::sites(), self::plugins(), self::installations(), self::events() ) );
+		self::drop_names();
 		// Remembered only once the tables are there: otherwise tried again.
 		if ( self::is_installed() ) {
 			update_option( self::OPTION, self::VERSION );
+		}
+	}
+
+	/**
+	 * Until version 2 the events held user names: erase them.
+	 */
+	private static function drop_names() {
+		global $wpdb;
+		$table = self::table( 'events' );
+		if ( in_array( 'user_login', $wpdb->get_col( "DESCRIBE {$table}" ), true ) ) { // phpcs:ignore WordPress.DB -- own table name.
+			$wpdb->query( "ALTER TABLE {$table} DROP COLUMN user_login" ); // phpcs:ignore WordPress.DB -- own table name.
 		}
 	}
 
@@ -130,7 +142,8 @@ class Plugin_Monitor_Schema {
 
 	/**
 	 * What happened. uid comes from the site, so a signal sent twice adds
-	 * nothing; source says who did it: user, auto, center or unknown.
+	 * nothing; source says what did it: user, auto, center or
+	 * unknown; of a user only the role is kept.
 	 */
 	private static function events() {
 		global $wpdb;
@@ -142,7 +155,7 @@ class Plugin_Monitor_Schema {
 			type varchar(30) NOT NULL,
 			old_value varchar(255) NOT NULL DEFAULT '',
 			new_value varchar(255) NOT NULL DEFAULT '',
-			user_login varchar(60) NOT NULL DEFAULT '',
+			user_role varchar(60) NOT NULL DEFAULT '',
 			source varchar(20) NOT NULL DEFAULT 'unknown',
 			happened_at datetime NOT NULL,
 			received_at datetime NOT NULL,

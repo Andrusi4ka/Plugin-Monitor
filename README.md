@@ -9,7 +9,7 @@ Shows on which sites your own WordPress plugins are installed, which versions th
 - **Overview**: what needs an update and which sites are out of contact.
 - **Sites**: every site with one of your plugins, its versions of WordPress, PHP and the plugins, and whether others than administrators may use them.
 - **Plugins**: the latest release on GitHub, and how many sites use each version.
-- **Events**: what was installed, activated, updated, deactivated or deleted, when, and by which user name.
+- **Events**: what was installed, activated, updated, deactivated or deleted, when, and by which role.
 - **Ask now and Update**: a site can be asked to report at once, or to update a plugin. If the site fails after an update, the former version is put back. Plugins cannot be deactivated or deleted from here.
 
 ## How it works
@@ -34,7 +34,7 @@ Under **Plugin Monitor → Settings**, choose which roles may see the sites, plu
 
 ## What is stored
 
-Addresses of the sites, versions, the number of users per role with access, and the user name behind each event.
+Addresses of the sites, versions, the number of users per role with access, and the role behind each event. Never user names.
 
 ## Requirements
 

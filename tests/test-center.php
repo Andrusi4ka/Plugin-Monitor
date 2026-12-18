@@ -8,6 +8,21 @@ class Test_Plugin_Monitor_Center extends Plugin_Monitor_TestCase {
 		$this->assertSame( Plugin_Monitor_Schema::VERSION, get_option( Plugin_Monitor_Schema::OPTION ) );
 	}
 
+	public function test_names_stored_by_an_earlier_version_are_erased() {
+		global $wpdb;
+		$table = Plugin_Monitor_Schema::table( 'events' );
+		Plugin_Monitor_Events::add( 1, array( 'type' => 'updated', 'role' => 'editor' ) );
+		$wpdb->query( "ALTER TABLE {$table} ADD user_login varchar(60) NOT NULL DEFAULT 'ola'" );
+		update_option( Plugin_Monitor_Schema::OPTION, '2' );
+		Plugin_Monitor_Schema::maybe_upgrade();
+		$row = $this->rows( 'events' )[0];
+		$this->assertObjectNotHasProperty( 'user_login', $row );
+		$this->assertSame( array( 'updated', 'editor', '3' ), array( $row->type, $row->user_role, get_option( Plugin_Monitor_Schema::OPTION ) ) );
+		// Changing a table ends the test's transaction: clean up by hand.
+		$wpdb->query( "DELETE FROM {$table}" );
+		self::commit_transaction();
+	}
+
 	public function test_the_address_file_is_signed() {
 		$file   = json_decode( Plugin_Monitor_Address::file(), true );
 		$verify = function ( $address, $purpose = 'address' ) use ( $file ) {

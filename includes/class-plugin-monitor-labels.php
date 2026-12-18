@@ -56,21 +56,20 @@ class Plugin_Monitor_Labels {
 
 	/**
 	 * @param object $event Row.
-	 * @return string Who did it.
+	 * @return string What did it: a role, never a name.
 	 */
-	public static function event_user( $event ) {
+	public static function event_by( $event ) {
 		// What a site reports or the centre notices has nobody behind it.
 		if ( in_array( $event->type, array( 'site_added', 'found', 'wp_changed', 'php_changed' ), true ) ) {
 			return '—';
 		}
+		if ( 'center' === $event->source ) {
+			return __( 'from here', 'plugin-monitor' );
+		}
 		if ( 'auto' === $event->source ) {
 			return __( 'automatically', 'plugin-monitor' );
 		}
-		if ( '' === $event->user_login ) {
-			return __( 'unknown', 'plugin-monitor' );
-		}
-		/* translators: %s: user name. */
-		return 'center' === $event->source ? sprintf( __( '%s (from here)', 'plugin-monitor' ), $event->user_login ) : $event->user_login;
+		return '' === $event->user_role ? __( 'unknown', 'plugin-monitor' ) : self::role( $event->user_role );
 	}
 
 	/**
@@ -88,10 +87,10 @@ class Plugin_Monitor_Labels {
 
 	/**
 	 * @param string $role Role name.
-	 * @param string $name Its label, for a role that is not one of the usual.
+	 * @param string $name Its label, if known, for one that is not among the usual.
 	 * @return string
 	 */
-	public static function role( $role, $name ) {
+	public static function role( $role, $name = '' ) {
 		$usual = array(
 			'administrator' => __( 'Administrator', 'plugin-monitor' ),
 			'editor'        => __( 'Editor', 'plugin-monitor' ),
@@ -101,7 +100,10 @@ class Plugin_Monitor_Labels {
 			'customer'      => __( 'Customer', 'plugin-monitor' ),
 			'shop_manager'  => __( 'Shop manager', 'plugin-monitor' ),
 		);
-		return isset( $usual[ $role ] ) ? $usual[ $role ] : $name;
+		if ( isset( $usual[ $role ] ) ) {
+			return $usual[ $role ];
+		}
+		return '' === $name ? ucfirst( str_replace( array( '_', '-' ), ' ', $role ) ) : $name;
 	}
 
 	/**
@@ -111,7 +113,7 @@ class Plugin_Monitor_Labels {
 	public static function access( $json ) {
 		$out = array();
 		foreach ( (array) json_decode( $json, true ) as $role => $users ) {
-			$out[] = self::role( $role, ucfirst( str_replace( array( '_', '-' ), ' ', $role ) ) ) . ': ' . number_format_i18n( $users );
+			$out[] = self::role( $role ) . ': ' . number_format_i18n( $users );
 		}
 		return implode( ', ', $out );
 	}

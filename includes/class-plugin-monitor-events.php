@@ -29,7 +29,7 @@ class Plugin_Monitor_Events {
 	 *
 	 * @param int   $site_id Site.
 	 * @param array $event   type, and optionally uid, plugin_id, old, new,
-	 *                       user, source, at (Unix time).
+	 *                       role, source, at (Unix time).
 	 */
 	public static function add( $site_id, $event ) {
 		global $wpdb;
@@ -68,7 +68,7 @@ class Plugin_Monitor_Events {
 			'type'        => $event['type'],
 			'old_value'   => $get( 'old', '' ),
 			'new_value'   => $get( 'new', '' ),
-			'user_login'  => $get( 'user', '' ),
+			'user_role'   => $get( 'role', '' ),
 			'source'      => $get( 'source', 'unknown' ),
 			'happened_at' => plugin_monitor_datetime( $get( 'at', null ) ),
 			'received_at' => plugin_monitor_datetime(),
