@@ -1,0 +1,121 @@
+/* Plugin Monitor admin: lists, tags, one site. Colours from admin.css. */
+.plugin-monitor--wide {
+	max-width: none;
+}
+
+.plugin-monitor a:not(.button) {
+	color: var(--plugin-monitor-accent);
+}
+
+.plugin-monitor a:not(.button):hover {
+	color: var(--plugin-monitor-accent-darker);
+}
+
+a.plugin-monitor-total {
+	text-decoration: none;
+}
+
+a.plugin-monitor-total:hover {
+	border-color: var(--plugin-monitor-accent);
+}
+
+.plugin-monitor-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 0 16px;
+}
+
+.plugin-monitor-muted {
+	color: var(--plugin-monitor-muted);
+}
+
+/* A line each: what on the left, when or how many on the right. */
+.plugin-monitor-list {
+	margin: 0;
+}
+
+.plugin-monitor-list li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 2px 16px;
+	margin: 0;
+	padding: 8px 0;
+	border-top: 1px solid var(--plugin-monitor-line);
+	overflow-wrap: anywhere;
+}
+
+.plugin-monitor-list li:first-child {
+	border-top: 0;
+}
+
+.plugin-monitor-tag {
+	margin: 0 4px 0 0;
+	display: inline-block;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.plugin-monitor-tag--bad {
+	background: #fcf0f1;
+	color: var(--plugin-monitor-error);
+}
+
+.plugin-monitor-tag--note {
+	background: var(--plugin-monitor-accent);
+	color: #fff;
+}
+
+.plugin-monitor-tag--off {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.plugin-monitor-installation + .plugin-monitor-installation {
+	margin-top: 4px;
+}
+
+.plugin-monitor-facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 24px;
+	margin: 0;
+}
+
+.plugin-monitor-facts dt {
+	color: var(--plugin-monitor-muted);
+}
+
+.plugin-monitor-facts dd {
+	margin: 0;
+}
+
+.plugin-monitor-table {
+	margin-top: 16px;
+}
+
+.plugin-monitor-table tbody th {
+	font-weight: 600;
+}
+
+.plugin-monitor-inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+/* WordPress hides a list's filters on phones: there they are bulk actions. */
+@media screen and (max-width: 782px) {
+	.plugin-monitor .tablenav.top .actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		float: none;
+		padding: 0 0 12px;
+	}
+}
+
+.plugin-monitor-update {
+	margin-top: 6px;
+}

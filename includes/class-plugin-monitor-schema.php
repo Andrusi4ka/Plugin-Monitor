@@ -1,0 +1,156 @@
+<?php
+/**
+ * The plugin's four tables. Created and changed by dbDelta() whenever the
+ * stored schema version is not the current one, so an update through
+ * WordPress (which runs no activation hook) is covered too.
+ *
+ * @package Plugin_Monitor
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class Plugin_Monitor_Schema {
+
+	const VERSION = '2';
+	const OPTION  = 'plugin_monitor_db_version';
+	const TABLES  = array( 'sites', 'plugins', 'installations', 'events' );
+
+	public static function init() {
+		add_action( 'plugins_loaded', array( __CLASS__, 'maybe_upgrade' ) );
+	}
+
+	/**
+	 * @param string $name One of TABLES.
+	 * @return string The table's full name.
+	 */
+	public static function table( $name ) {
+		global $wpdb;
+		return $wpdb->prefix . 'plugin_monitor_' . $name;
+	}
+
+	public static function maybe_upgrade() {
+		if ( self::VERSION === get_option( self::OPTION ) ) {
+			return;
+		}
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		dbDelta( array( self::sites(), self::plugins(), self::installations(), self::events() ) );
+		// Remembered only once the tables are there: otherwise tried again.
+		if ( self::is_installed() ) {
+			update_option( self::OPTION, self::VERSION );
+		}
+	}
+
+	/**
+	 * @return bool Whether every table exists.
+	 */
+	public static function is_installed() {
+		global $wpdb;
+		foreach ( self::TABLES as $name ) {
+			// Not SHOW TABLES: it does not list temporary tables (the tests').
+			$wpdb->suppress_errors( true );
+			$columns = $wpdb->get_results( 'DESCRIBE ' . self::table( $name ) ); // phpcs:ignore WordPress.DB -- own table name.
+			$wpdb->suppress_errors( false );
+			if ( ! $columns ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * A site that reports. token_hash: SHA-256 of the token the site made
+	 * for itself; signal_at: when the newest signal taken in was sent (ms).
+	 */
+	private static function sites() {
+		global $wpdb;
+		return 'CREATE TABLE ' . self::table( 'sites' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			uid char(36) NOT NULL,
+			token_hash char(64) NOT NULL,
+			url varchar(255) NOT NULL,
+			wp_version varchar(50) NOT NULL DEFAULT '',
+			php_version varchar(50) NOT NULL DEFAULT '',
+			environment varchar(20) NOT NULL DEFAULT '',
+			status varchar(20) NOT NULL DEFAULT 'followed',
+			signal_at bigint(20) unsigned NOT NULL DEFAULT 0,
+			first_seen datetime NOT NULL,
+			last_seen datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY uid (uid),
+			KEY url (url(191)),
+			KEY status_seen (status,last_seen)
+		) {$wpdb->get_charset_collate()};";
+	}
+
+	/**
+	 * A plugin of one's own. repository and latest_version are never taken
+	 * from a site's signal: they are set here, in the centre.
+	 */
+	private static function plugins() {
+		global $wpdb;
+		return 'CREATE TABLE ' . self::table( 'plugins' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			slug varchar(100) NOT NULL,
+			name varchar(191) NOT NULL DEFAULT '',
+			repository varchar(191) NOT NULL DEFAULT '',
+			latest_version varchar(50) NOT NULL DEFAULT '',
+			latest_checked datetime DEFAULT NULL,
+			first_seen datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY slug (slug)
+		) {$wpdb->get_charset_collate()};";
+	}
+
+	/**
+	 * A plugin on a site. access: users who may use it per role (JSON);
+	 * other_access: how many of them are not administrators.
+	 */
+	private static function installations() {
+		global $wpdb;
+		return 'CREATE TABLE ' . self::table( 'installations' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			site_id bigint(20) unsigned NOT NULL,
+			plugin_id bigint(20) unsigned NOT NULL,
+			version varchar(50) NOT NULL DEFAULT '',
+			previous_version varchar(50) NOT NULL DEFAULT '',
+			status varchar(20) NOT NULL DEFAULT '',
+			access text NOT NULL,
+			other_access int(10) unsigned NOT NULL DEFAULT 0,
+			first_seen datetime NOT NULL,
+			last_seen datetime NOT NULL,
+			status_changed datetime DEFAULT NULL,
+			version_changed datetime DEFAULT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY site_plugin (site_id,plugin_id),
+			KEY plugin_version (plugin_id,version)
+		) {$wpdb->get_charset_collate()};";
+	}
+
+	/**
+	 * What happened. uid comes from the site, so a signal sent twice adds
+	 * nothing; source says who did it: user, auto, center or unknown.
+	 */
+	private static function events() {
+		global $wpdb;
+		return 'CREATE TABLE ' . self::table( 'events' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			uid char(36) NOT NULL,
+			site_id bigint(20) unsigned NOT NULL,
+			plugin_id bigint(20) unsigned DEFAULT NULL,
+			type varchar(30) NOT NULL,
+			old_value varchar(255) NOT NULL DEFAULT '',
+			new_value varchar(255) NOT NULL DEFAULT '',
+			user_login varchar(60) NOT NULL DEFAULT '',
+			source varchar(20) NOT NULL DEFAULT 'unknown',
+			happened_at datetime NOT NULL,
+			received_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY site_uid (site_id,uid),
+			KEY happened_at (happened_at),
+			KEY plugin_id (plugin_id),
+			KEY type (type)
+		) {$wpdb->get_charset_collate()};";
+	}
+}

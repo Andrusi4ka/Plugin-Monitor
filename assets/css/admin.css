@@ -1,0 +1,91 @@
+/* Plugin Monitor admin. The colours are WP Swiper's (its assets/css/admin.css),
+   whatever the user's admin colour scheme. */
+.plugin-monitor {
+	--plugin-monitor-accent: #2271b1;
+	--plugin-monitor-accent-darker: #135e96;
+	--plugin-monitor-accent-light: #f0f6fc;
+	--plugin-monitor-text: #1d2327;
+	--plugin-monitor-muted: #646970;
+	--plugin-monitor-line: #dcdcde;
+	--plugin-monitor-card: #fff;
+	--plugin-monitor-soft: #f6f7f7;
+	--plugin-monitor-error: #b32d2e;
+	--wp-admin-theme-color: var(--plugin-monitor-accent);
+	--wp-admin-theme-color--rgb: 34, 113, 177;
+	--wp-admin-theme-color-darker-10: var(--plugin-monitor-accent-darker);
+	--wp-admin-theme-color-darker-10--rgb: 19, 94, 150;
+	--wp-admin-theme-color-darker-20: #0a4b78;
+	--wp-admin-theme-color-darker-20--rgb: 10, 75, 120;
+	max-width: 960px;
+	color: var(--plugin-monitor-text);
+}
+
+/* Totals */
+.plugin-monitor-totals {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.plugin-monitor-total,
+.plugin-monitor-card {
+	padding: 16px;
+	border: 1px solid var(--plugin-monitor-line);
+	border-radius: 6px;
+	background: var(--plugin-monitor-card);
+}
+
+.plugin-monitor-total__number {
+	display: block;
+	color: var(--plugin-monitor-accent);
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.plugin-monitor-total__label {
+	color: var(--plugin-monitor-muted);
+}
+
+/* Settings */
+.plugin-monitor-card {
+	margin-top: 16px;
+}
+
+.plugin-monitor-card h2 {
+	margin-top: 0;
+}
+
+.plugin-monitor-card h3 {
+	margin: 20px 0 4px;
+	font-size: 13px;
+}
+
+.plugin-monitor-roles {
+	margin: 12px 0 0;
+}
+
+.plugin-monitor-tag {
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: var(--plugin-monitor-accent-light);
+	color: var(--plugin-monitor-accent);
+	font-size: 11px;
+}
+
+.plugin-monitor .plugin-monitor-code {
+	display: block;
+	width: 100%;
+	margin: 8px 0;
+	background: var(--plugin-monitor-soft);
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+}
+
+.plugin-monitor-warning {
+	padding: 8px 12px;
+	border-left: 4px solid var(--plugin-monitor-error);
+	background: var(--plugin-monitor-soft);
+}
