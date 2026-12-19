@@ -155,6 +155,7 @@ Relevant_Beacon_Loader::uninstall( 'slug' );</pre>
 			</li>
 			<li>Write in <code>readme.txt</code> and <code>README.md</code> what the plugin sends (as Success Screens does).</li>
 			<li>For screenshots in the plugin's window, put them in <code>README.md</code>: <code>![Caption](docs/screenshot.png)</code>, up to six, files within the repository. The centre takes them from GitHub by the release tag <code>vX.Y.Z</code>, so releases need such tags.</li>
+			<li>For the plugin's icon on its card, instead of the first letter of its name, put a square <code>docs/icon.svg</code> in the repository. The centre takes it by the same tag.</li>
 		</ol>
 		<p>With several of our plugins on a site only the newest copy of the beacon runs, for all of them. After a change to the beacon raise its version in <code>beacon/load.php</code>.</p>
 	</section>
@@ -181,6 +182,10 @@ Relevant_Beacon_Loader::uninstall( 'slug' );</pre>
 				<tr>
 					<td>No Screenshots tab, or an empty Changelog</td>
 					<td>They come with beacon 1.2.0 and later. Screenshots come from the release's <code>README.md</code> on GitHub; a private repository does not give them.</td>
+				</tr>
+				<tr>
+					<td>A letter instead of the plugin's icon</td>
+					<td>The release on GitHub has no <code>docs/icon.svg</code>, the repository is private, or no site runs the release with the icon yet.</td>
 				</tr>
 			</tbody>
 		</table>

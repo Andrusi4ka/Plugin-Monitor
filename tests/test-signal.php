@@ -123,6 +123,13 @@ class Test_Plugin_Monitor_Signal extends Plugin_Monitor_TestCase {
 		$this->assertSame( '', $this->rows( 'plugins' )[0]->repository, 'owner/name only' );
 	}
 
+	public function test_the_icon_is_looked_for_in_the_release_that_told_of_the_plugin() {
+		$this->send( $this->signal() );
+		$this->assertSame( '', Plugin_Monitor_Plugins::icon( $this->rows( 'plugins' )[0] ), 'no repository known' );
+		$this->send( $this->signal( array( 'plugins' => array( array( 'repository' => 'Andrusi4ka/success-screens' ) ) ) ) );
+		$this->assertSame( 'https://raw.githubusercontent.com/Andrusi4ka/success-screens/v1.2.0/docs/icon.svg', Plugin_Monitor_Plugins::icon( $this->rows( 'plugins' )[0] ) );
+	}
+
 	public function test_only_pictures_in_the_repository_are_kept() {
 		$shots = array(
 			array( 'path' => 'docs/editor shot.png', 'caption' => 'The <b>editor</b>' ),

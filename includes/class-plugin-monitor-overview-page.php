@@ -38,6 +38,7 @@ class Plugin_Monitor_Overview_Page {
 			plugin_monitor_enqueue_style( 'cards' );
 			plugin_monitor_enqueue_style( 'details', array( 'modal' ) );
 			plugin_monitor_enqueue_script( 'details', array( 'modal' ) );
+			plugin_monitor_enqueue_script( 'icons' );
 		}
 	}
 

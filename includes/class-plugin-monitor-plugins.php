@@ -105,6 +105,9 @@ class Plugin_Monitor_Plugins {
 	/** What a plugin says of itself, as Plugin_Monitor_Signal_Items::about() gives it. */
 	const ABOUT = array( 'description', 'author', 'repository', 'requires', 'requires_php', 'tested', 'changelog', 'screenshots' );
 
+	/** A plugin's icon in its repository. */
+	const ICON = 'docs/icon.svg';
+
 	/**
 	 * Keep what a plugin says of itself as the site with its newest version
 	 * tells it: a release may change it.
@@ -151,17 +154,40 @@ class Plugin_Monitor_Plugins {
 	public static function screenshots( $plugin ) {
 		$list = json_decode( (string) $plugin->screenshots, true );
 		$out  = array();
-		if ( '' === $plugin->repository || '' === $plugin->info_version || ! is_array( $list ) ) {
+		if ( ! is_array( $list ) || '' === self::file_url( $plugin, '' ) ) {
 			return $out;
 		}
 		foreach ( $list as $shot ) {
-			$path  = implode( '/', array_map( 'rawurlencode', explode( '/', $shot['path'] ) ) );
 			$out[] = array(
-				'url'     => 'https://raw.githubusercontent.com/' . $plugin->repository . '/v' . rawurlencode( $plugin->info_version ) . '/' . $path,
+				'url'     => self::file_url( $plugin, $shot['path'] ),
 				'caption' => $shot['caption'],
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * Where its icon is, if it has one: no site tells that, the browser
+	 * finds out (assets/js/icons.js).
+	 *
+	 * @param object $plugin Row.
+	 * @return string '' when its repository is not known.
+	 */
+	public static function icon( $plugin ) {
+		return self::file_url( $plugin, self::ICON );
+	}
+
+	/**
+	 * @param object $plugin Row.
+	 * @param string $path   File in its repository.
+	 * @return string Where GitHub serves it, as it was in the release that told of the plugin; '' when not known.
+	 */
+	private static function file_url( $plugin, $path ) {
+		if ( '' === (string) $plugin->repository || '' === (string) $plugin->info_version ) {
+			return '';
+		}
+		$path = implode( '/', array_map( 'rawurlencode', explode( '/', $path ) ) );
+		return 'https://raw.githubusercontent.com/' . $plugin->repository . '/v' . rawurlencode( $plugin->info_version ) . '/' . $path;
 	}
 
 	/**

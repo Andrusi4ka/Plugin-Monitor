@@ -112,6 +112,17 @@
 	font-weight: 600;
 }
 
+/* The plugin's own icon (icons.js) brings its own background. */
+.plugin-monitor-icon--own {
+	background: none;
+}
+
+.plugin-monitor-icon--own img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
 .plugin-monitor-pcard--off .plugin-monitor-icon {
 	filter: grayscale(1);
 	opacity: 0.5;
