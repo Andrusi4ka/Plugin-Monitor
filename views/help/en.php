@@ -55,7 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<tbody>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">Overview</span></td>
-					<td>Our plugins as cards, with a search by name. A card tells on how many sites the plugin is and how many need an update. A click on the name opens a window with the tabs <em>Description</em>, <em>Screenshots</em> (when its README has any) and <em>Changelog</em>. A click on "On N sites" opens the plugin's page.</td>
+					<td>Our plugins as cards, with a search by name. A card tells on how many sites the plugin is and how many need an update. A click on the name opens a window with the tabs <em>Description</em>, <em>Screenshots</em> (when its README has any) and <em>Changelog</em>. A click on "On N sites" opens the plugin's page. <span class="plugin-monitor-help__ui">Download report</span> gives an Excel file with every site and our plugins on it: the version and whether the plugin is active.</td>
 				</tr>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">A plugin's page</span></td>
@@ -115,6 +115,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</tr>
 			</tbody>
 		</table>
+
+		<p>Before you change anything, download the report: <span class="plugin-monitor-help__ui">Overview → Download report</span>. It lists every site, so you can check that all of them moved. It is no backup: neither the key nor the events are in it.</p>
 
 		<h3>A. The centre moved to a new address (same key)</h3>
 		<ol>

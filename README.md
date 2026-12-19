@@ -6,6 +6,7 @@ Shows on which sites your own WordPress plugins are installed, which versions th
 
 - **Overview**: your plugins as cards, with a search. A card shows the plugin's latest version, on how many sites it is and on how many of them it needs an update.
 - **A plugin's sites**: every site it is on, the version it runs there and since when; marked when it needs an update, is not active, when the site is out of contact, or others than administrators may use it. Those that need an update come first.
+- **Report**: every site with your plugins on it, their versions and whether they are active, as an Excel file to download. Useful before the centre moves or changes.
 - **Events**: what was installed, activated, updated, deactivated or deleted, when, and by which role.
 
 It only shows. Nothing on the sites can be started or changed from here, and the centre asks no site and not GitHub: it waits for the sites to report.

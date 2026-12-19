@@ -1,6 +1,6 @@
 <?php
 /**
- * Overview: a search, and our plugins as cards.
+ * Overview: the report to download, a search, and our plugins as cards.
  *
  * @package Plugin_Monitor
  *
@@ -13,7 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="wrap plugin-monitor plugin-monitor--wide">
-	<h1><?php esc_html_e( 'Plugin Monitor', 'plugin-monitor' ); ?></h1>
+	<h1 class="wp-heading-inline"><?php esc_html_e( 'Plugin Monitor', 'plugin-monitor' ); ?></h1>
+	<a href="<?php echo esc_url( Plugin_Monitor_Report::url() ); ?>" class="page-title-action"><?php esc_html_e( 'Download report', 'plugin-monitor' ); ?></a>
+	<hr class="wp-header-end">
 	<?php
 	plugin_monitor_view(
 		'search-box',

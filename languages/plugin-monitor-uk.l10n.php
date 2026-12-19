@@ -21,6 +21,7 @@ return array(
 
 		// Pages.
 		'Overview' => 'Огляд',
+		'Download report' => 'Завантажити звіт',
 		'Events' => 'Події',
 		'Settings' => 'Налаштування',
 		'Help' => 'Довідка',
@@ -54,6 +55,7 @@ return array(
 		// States.
 		'Needs an update' => 'Потребує оновлення',
 		'No contact since %s' => 'Без зв’язку з %s',
+		'Not active' => 'Не активний',
 		'Not active since %s' => 'Не активний з %s',
 		'Active' => 'Активний',
 		'Deleted on %s' => 'Видалений %s',
