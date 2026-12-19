@@ -1,9 +1,14 @@
 <?php
 /**
  * The centre's own updates, from GitHub releases (Plugin Update Checker): a
- * release tagged "vX.Y.Z" with a plugin-monitor.zip asset shows up under
- * Plugins like any other update. It also adds "View details" and "Check for
- * updates" to the plugin's row.
+ * release tagged "vX.Y.Z" with plugin-monitor.zip and update.json (both made
+ * by .github/workflows/release.yml) shows up under Plugins like any other
+ * update. It also adds "View details" and "Check for updates" to the plugin's
+ * row.
+ *
+ * The centre reads the release's update.json, a plain file: GitHub's API allows
+ * 60 requests an hour from one server, too few where many sites and plugins
+ * share it ("HTTP status code: 403").
  *
  * Not for a git working copy (a ".git" folder in the plugin folder): an
  * update replaces the whole folder and would wipe the work in progress.
@@ -31,9 +36,9 @@ class Plugin_Monitor_Updates {
 		}
 		require_once PLUGIN_MONITOR_DIR . 'vendor/plugin-update-checker/plugin-update-checker.php';
 
-		$checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( self::REPOSITORY, PLUGIN_MONITOR_FILE, self::SLUG );
-		// The release's zip holds just the plugin, not the repository's dev files.
-		$checker->getVcsApi()->enableReleaseAssets( '/plugin-monitor\.zip($|[?&#])/i' );
+		$checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( self::REPOSITORY . 'releases/latest/download/update.json', PLUGIN_MONITOR_FILE, self::SLUG );
+		// A file takes no questions: nothing about the site (its versions, its language) goes with the request.
+		$checker->addQueryArgFilter( '__return_empty_array' );
 	}
 
 	/**

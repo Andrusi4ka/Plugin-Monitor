@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.1
+Stable tag: 0.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,9 @@ activated, updated, deactivated or deleted.
 It only shows: nothing on the sites can be started or changed from here.
 
 == Changelog ==
+
+= 0.6.2 =
+* Updates of Plugin Monitor itself: it reads one small file of the latest release instead of asking GitHub's API, which allows few requests from one server. No more "Could not determine if updates are available" (HTTP status code: 403) where many sites or plugins share a server. This update itself may still meet it once: try again an hour later.
 
 = 0.6.1 =
 * A plugin that gets a new name in a release has it here too, once a site runs that release. Its sites and events stay with it.

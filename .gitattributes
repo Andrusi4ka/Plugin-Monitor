@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+/.github export-ignore
 /tests export-ignore
 /composer.json export-ignore
 /composer.lock export-ignore

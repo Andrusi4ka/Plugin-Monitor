@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Plugin Monitor
  * Description:       Shows on which sites your own plugins are installed, their versions, and who updated what and when. The sites report by themselves.
- * Version:           0.6.1
+ * Version:           0.6.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLUGIN_MONITOR_VERSION', '0.6.1' );
+define( 'PLUGIN_MONITOR_VERSION', '0.6.2' );
 define( 'PLUGIN_MONITOR_FILE', __FILE__ );
 define( 'PLUGIN_MONITOR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLUGIN_MONITOR_URL', plugin_dir_url( __FILE__ ) );
