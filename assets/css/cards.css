@@ -1,0 +1,131 @@
+/* Plugin Monitor admin: our plugins as cards on the overview, like
+   WordPress's own when one adds a plugin; a plugin's icon. */
+.plugin-monitor-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.plugin-monitor-pcard {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--plugin-monitor-line);
+	border-radius: 6px;
+	background: var(--plugin-monitor-card);
+	overflow: hidden;
+}
+
+.plugin-monitor-pcard__top {
+	display: flex;
+	flex: 1;
+	gap: 16px;
+	padding: 20px;
+}
+
+.plugin-monitor-pcard__body {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.plugin-monitor-pcard__body h3 {
+	margin: 0 0 10px;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+/* The name opens the details: a button that looks like a link. */
+.plugin-monitor-pcard__name {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--plugin-monitor-accent);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+/* No frame around a name on two lines: underlined instead, also from the keyboard. */
+.plugin-monitor-pcard__name:hover,
+.plugin-monitor-pcard__name:focus {
+	outline: none;
+	color: var(--plugin-monitor-accent-darker);
+	text-decoration: underline;
+}
+
+.plugin-monitor-pcard__body p {
+	margin: 0 0 6px;
+}
+
+.plugin-monitor-pcard__body .plugin-monitor-pcard__description {
+	margin-bottom: 10px;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.plugin-monitor-pcard__author {
+	margin: 0 0 12px;
+	color: #646970;
+	font-style: italic;
+}
+
+.plugin-monitor-pcard__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding: 12px 20px;
+	border-top: 1px solid var(--plugin-monitor-line);
+	background: var(--plugin-monitor-soft);
+	color: var(--plugin-monitor-muted);
+}
+
+.plugin-monitor-pcard__bottom strong {
+	color: var(--plugin-monitor-text);
+}
+
+.plugin-monitor-pcard__column {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.plugin-monitor-pcard__column--end {
+	align-items: flex-end;
+	text-align: right;
+}
+
+.plugin-monitor-icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 88px;
+	height: 88px;
+	border-radius: 18px;
+	background: linear-gradient(135deg, hsl(var(--plugin-monitor-hue) 70% 58%), hsl(var(--plugin-monitor-hue) 62% 38%));
+	color: #fff;
+	font-size: 40px;
+	font-weight: 600;
+}
+
+.plugin-monitor-pcard--off .plugin-monitor-icon {
+	filter: grayscale(1);
+	opacity: 0.5;
+}
+
+@media screen and (max-width: 600px) {
+	.plugin-monitor-cards {
+		grid-template-columns: 1fr;
+	}
+
+	.plugin-monitor-icon {
+		width: 56px;
+		height: 56px;
+		border-radius: 12px;
+		font-size: 26px;
+	}
+}

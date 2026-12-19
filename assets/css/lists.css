@@ -1,4 +1,5 @@
-/* Plugin Monitor admin: lists, tags, one site. Colours from admin.css. */
+/* Plugin Monitor admin: searches, tags and tables (a plugin's sites, the events).
+   Colours from admin.css. */
 .plugin-monitor--wide {
 	max-width: none;
 }
@@ -11,42 +12,78 @@
 	color: var(--plugin-monitor-accent-darker);
 }
 
-a.plugin-monitor-total {
-	text-decoration: none;
+.plugin-monitor-search {
+	display: flex;
+	gap: 8px;
+	margin-top: 16px;
 }
 
-a.plugin-monitor-total:hover {
-	border-color: var(--plugin-monitor-accent);
+/* The search on the left, the page numbers on the right, in one row. */
+.plugin-monitor-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 16px 0 8px;
 }
 
-.plugin-monitor-columns {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-	gap: 0 16px;
+.plugin-monitor-toolbar .plugin-monitor-search {
+	margin: 0;
+}
+
+.plugin-monitor-toolbar .tablenav {
+	height: auto;
+	margin: 0;
+	padding: 0;
+}
+
+.plugin-monitor-toolbar .tablenav-pages {
+	margin: 0;
+}
+
+.plugin-monitor-toolbar + .plugin-monitor-table {
+	margin-top: 0;
+}
+
+/* The headings once, on top: WordPress repeats them below. */
+.plugin-monitor-table tfoot {
+	display: none;
+}
+
+/* Events: the search and the filters together on the left of the row. */
+.plugin-monitor-toolbar__start,
+.plugin-monitor-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.plugin-monitor-toolbar__start {
+	gap: 8px 16px;
+}
+
+.plugin-monitor-filters select {
+	max-width: 260px;
+}
+
+.plugin-monitor-table.fixed .column-happened_at {
+	width: 150px;
+}
+
+.plugin-monitor-table.fixed .column-plugin,
+.plugin-monitor-table.fixed .column-who {
+	width: 200px;
+}
+
+.plugin-monitor-search input[type="search"] {
+	width: 240px;
+	max-width: 100%;
 }
 
 .plugin-monitor-muted {
 	color: var(--plugin-monitor-muted);
-}
-
-/* A line each: what on the left, when or how many on the right. */
-.plugin-monitor-list {
-	margin: 0;
-}
-
-.plugin-monitor-list li {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 2px 16px;
-	margin: 0;
-	padding: 8px 0;
-	border-top: 1px solid var(--plugin-monitor-line);
-	overflow-wrap: anywhere;
-}
-
-.plugin-monitor-list li:first-child {
-	border-top: 0;
 }
 
 .plugin-monitor-tag {
@@ -56,66 +93,58 @@ a.plugin-monitor-total:hover {
 	white-space: nowrap;
 }
 
-.plugin-monitor-tag--bad {
-	background: #fcf0f1;
-	color: var(--plugin-monitor-error);
-}
-
-.plugin-monitor-tag--note {
-	background: var(--plugin-monitor-accent);
+/* Solid, each its own colour (a pale one melts into a white card); white
+   bold text on all. */
+.plugin-monitor-tag[class*="plugin-monitor-tag--"] {
 	color: #fff;
+	font-weight: 600;
 }
 
-.plugin-monitor-tag--off {
-	background: #f0f0f1;
-	color: #50575e;
+.plugin-monitor-tag--warn { /* Needs an update */
+	background: #ef7847;
 }
 
-.plugin-monitor-installation + .plugin-monitor-installation {
-	margin-top: 4px;
+.plugin-monitor-tag--good { /* Up to date */
+	background: #06a029;
 }
 
-.plugin-monitor-facts {
-	display: grid;
-	grid-template-columns: max-content 1fr;
-	gap: 6px 24px;
-	margin: 0;
+.plugin-monitor-tag--active { /* Active */
+	background: #06a029;
 }
 
-.plugin-monitor-facts dt {
-	color: var(--plugin-monitor-muted);
+.plugin-monitor-tag--off { /* Not active */
+	background: #767f89;
 }
 
-.plugin-monitor-facts dd {
-	margin: 0;
+.plugin-monitor-tag--deleted { /* Deleted */
+	background: #e44344;
+}
+
+.plugin-monitor-tag--bad { /* No contact */
+	background: #1567df;
 }
 
 .plugin-monitor-table {
 	margin-top: 16px;
 }
 
-.plugin-monitor-table tbody th {
+/* Faint lines between the columns. */
+.plugin-monitor-table th + th,
+.plugin-monitor-table td + td {
+	border-left: 1px solid #e5e7e9;
+}
+
+/* The headings: bolder, on grey; a click sorts. */
+.plugin-monitor-table thead th {
+	background: #e8eaed;
 	font-weight: 600;
 }
 
-.plugin-monitor-inline {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
+.plugin-monitor-table thead th.sortable a,
+.plugin-monitor-table thead th.sorted a {
+	color: #1d2327;
 }
 
-/* WordPress hides a list's filters on phones: there they are bulk actions. */
-@media screen and (max-width: 782px) {
-	.plugin-monitor .tablenav.top .actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		float: none;
-		padding: 0 0 12px;
-	}
-}
-
-.plugin-monitor-update {
-	margin-top: 6px;
+.plugin-monitor-table tbody th {
+	font-weight: 600;
 }

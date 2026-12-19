@@ -2,15 +2,15 @@
 
 Shows on which sites your own WordPress plugins are installed, which versions they run, and who updated what and when. The sites report by themselves.
 
-![The Sites page: each site with its plugins, versions and last contact](docs/screenshot.png)
-
 ## What it does
 
-- **Overview**: what needs an update and which sites are out of contact.
-- **Sites**: every site with one of your plugins, its versions of WordPress, PHP and the plugins, and whether others than administrators may use them.
-- **Plugins**: the latest release on GitHub, and how many sites use each version.
+- **Overview**: your plugins as cards, with a search. A card shows the plugin's latest version, on how many sites it is and on how many of them it needs an update.
+- **A plugin's sites**: every site it is on, the version it runs there and since when; marked when it needs an update, is not active, when the site is out of contact, or others than administrators may use it. Those that need an update come first.
 - **Events**: what was installed, activated, updated, deactivated or deleted, when, and by which role.
-- **Ask now and Update**: a site can be asked to report at once, or to update a plugin. If the site fails after an update, the former version is put back. Plugins cannot be deactivated or deleted from here.
+
+It only shows. Nothing on the sites can be started or changed from here, and the centre asks no site and not GitHub: it waits for the sites to report.
+
+The latest version is the highest one that a site runs or that WordPress on a site offers to update to. Sites with beacon 1.2.0 or later tell the latter; until a site has it, a release is known here once a site runs it.
 
 ## How it works
 
@@ -24,13 +24,12 @@ The beacon finds the centre through a small signed file on GitHub and trusts onl
 2. Open **Plugin Monitor → Settings → Connection**.
 3. Put the text under **Address file for GitHub** in the address file your beacons read.
 4. Put the **Public key** into the beacons of your plugins and release them.
-5. When a plugin has appeared under **Plugin Monitor → Plugins**, set its GitHub repository there.
 
 Keep a backup of the site's database: the secret key is only there, and the beacons trust no other.
 
 ## Settings
 
-Under **Plugin Monitor → Settings**, choose which roles may see the sites, plugins and history, and how long events are kept. Every user also chooses the plugin's language there: English, Ukrainian, or the same as WordPress. Only administrators change settings, ignore sites or start updates.
+Under **Plugin Monitor → Settings**, choose which roles may see the plugins, their sites and the history, and how long events are kept. Every user also chooses the plugin's language there: English, Ukrainian, or the same as WordPress. Only administrators change settings.
 
 ## What is stored
 
@@ -39,7 +38,6 @@ Addresses of the sites, versions, the number of users per role with access, and 
 ## Requirements
 
 - WordPress 6.5 or later, PHP 7.4 or later
-- Public GitHub repositories for the plugins
 
 ## Installation
 

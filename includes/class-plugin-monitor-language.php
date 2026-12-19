@@ -49,12 +49,20 @@ class Plugin_Monitor_Language {
 	}
 
 	/**
+	 * @return string The language the plugin speaks to the current user: the
+	 *                one chosen, else WordPress's if known, else 'en'.
+	 */
+	public static function current() {
+		$chosen = self::chosen();
+		$wanted = '' === $chosen ? self::sanitize( determine_locale() ) : $chosen;
+		return '' === $wanted ? 'en' : $wanted;
+	}
+
+	/**
 	 * Load the translation, for the admin only. English is in the code.
 	 */
 	public static function load() {
-		$chosen = self::chosen();
-		$wanted = '' === $chosen ? self::sanitize( determine_locale() ) : $chosen;
-		$file   = PLUGIN_MONITOR_DIR . 'languages/plugin-monitor-' . $wanted;
+		$file = PLUGIN_MONITOR_DIR . 'languages/plugin-monitor-' . self::current();
 		if ( is_admin() && file_exists( $file . '.l10n.php' ) ) {
 			// Given under the name of a .mo file, WordPress takes the .l10n.php.
 			load_textdomain( 'plugin-monitor', $file . '.mo', determine_locale() );

@@ -34,9 +34,6 @@ class Plugin_Monitor_Receiver {
 		if ( Plugin_Monitor_Sites::STATUS_IGNORED === $site->status ) {
 			return array( 'ok' => true, 'ignored' => true );
 		}
-		if ( ! $known ) {
-			Plugin_Monitor_Events::add( (int) $site->id, array( 'uid' => $signal['site_id'], 'type' => 'site_added', 'old' => $signal['previous_url'], 'new' => $signal['site']['url'] ) );
-		}
 		Plugin_Monitor_Snapshot::apply( $site, $signal );
 		return array( 'ok' => true );
 	}

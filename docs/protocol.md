@@ -24,7 +24,10 @@ The beacon checks it with the public key built into the plugin, and refuses an a
   "previous_url": "only after a new id, see 409",
   "site": { "url": "https://klient.no", "wp_version": "7.2", "php_version": "8.3.1", "environment": "production" },
   "plugins": [
-    { "slug": "success-screens", "name": "Success Screens", "version": "1.3.0", "status": "active", "access": { "administrator": 2, "editor": 3 } }
+    { "slug": "success-screens", "name": "Success Screens", "version": "1.3.0", "status": "active", "access": { "administrator": 2, "editor": 3 }, "available": "1.4.0", "description": "Ready-made success screens for WPForms.", "author": "Relevant AS",
+      "repository": "Andrusi4ka/success-screens", "requires": "6.5", "requires_php": "7.4", "tested": "7.2",
+      "changelog": [ { "version": "1.3.0", "notes": [ "Faster." ] } ],
+      "screenshots": [ { "path": "docs/screenshot.png", "caption": "The editor" } ] }
   ],
   "events": [
     { "id": "UUID", "type": "updated", "plugin": "success-screens", "from": "1.2.0", "to": "1.3.0", "role": "administrator", "source": "user", "at": 1797596800 }
@@ -33,12 +36,12 @@ The beacon checks it with the public key built into the plugin, and refuses an a
 ```
 
 - `sent_at` is in milliseconds, `at` in seconds. The state is always made anew when sending, also when trying again.
-- Plugin `status`: `active`, `inactive`, `deleted`. `access`: users per role who really have the plugin's capability, never names.
+- Plugin `status`: `active`, `inactive`, `deleted`. `access`: users per role who really have the plugin's capability, never names. `available` (beacon 1.2.0 on): the newer version WordPress on the site offers to update to, `""` when none; the centre keeps it only when it is above `version`. `description`, `author` (beacon 1.2.0 on): from the plugin's main file, as on Plugins. `repository`: `owner/name` on GitHub. `requires`, `requires_php`, `tested`, `changelog`: from its `readme.txt`, the changelog with the latest 3 versions of at most 8 notes each. `screenshots`: the pictures of its `README.md`, at most 6, a path within the plugin and the picture's alt text; the centre takes only image files (png, jpg, gif, webp) and shows them from `https://raw.githubusercontent.com/{repository}/v{version}/{path}`, so only for a public repository. The centre keeps all these of the site with the newest version.
 - Event `type`: `installed`, `activated`, `deactivated`, `updated`, `deleted`; `source`: `user`, `auto`, `center`, `unknown`. `role`: that of the user, with the source `user`. Never a name: `user`, which beacon 1.0.0 sends, is dropped.
 - An event keeps its `id` until the centre has answered 200; the same `id` is stored once.
 - At most 30 plugins, 100 events, 64 KB.
 
-The centre adds by itself `site_added`, `found`, `wp_changed`, `php_changed`, and any change of version or status that came without an event.
+The centre adds by itself `found` (a plugin first seen on a site without an `installed`), `wp_changed`, `php_changed`, and any change of version or status that came without an event. Before 0.4.0 it also added `site_added` for a site's first signal; those are no longer shown.
 
 ## Answers
 
@@ -51,6 +54,8 @@ The centre adds by itself `site_added`, `found`, `wp_changed`, `php_changed`, an
 | 429, 5xx | Try again later. |
 
 ## What the centre asks of a site
+
+Since Plugin Monitor 0.4.0 the centre asks nothing: it only shows what the sites report. The beacons still know this request (centres up to 0.3.0 sent it), so it is described here.
 
 `POST {site}/?rest_route=/relevant-beacon/v1/ask`
 

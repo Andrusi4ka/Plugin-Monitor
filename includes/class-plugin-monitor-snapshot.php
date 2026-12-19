@@ -38,6 +38,7 @@ class Plugin_Monitor_Snapshot {
 		self::site( $site, $signal['site'] );
 		foreach ( $ids as $slug => $id ) {
 			self::plugin( (int) $site->id, $id, $signal['plugins'][ $slug ], self::types( $signal['events'], $slug ) );
+			Plugin_Monitor_Plugins::describe( $id, $signal['plugins'][ $slug ] );
 		}
 	}
 

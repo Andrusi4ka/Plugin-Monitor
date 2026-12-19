@@ -20,37 +20,13 @@
 	color: var(--plugin-monitor-text);
 }
 
-/* Totals */
-.plugin-monitor-totals {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-	gap: 16px;
-	margin-top: 16px;
-}
-
-.plugin-monitor-total,
+/* Settings */
 .plugin-monitor-card {
+	margin-top: 16px;
 	padding: 16px;
 	border: 1px solid var(--plugin-monitor-line);
 	border-radius: 6px;
 	background: var(--plugin-monitor-card);
-}
-
-.plugin-monitor-total__number {
-	display: block;
-	color: var(--plugin-monitor-accent);
-	font-size: 28px;
-	font-weight: 600;
-	line-height: 1.2;
-}
-
-.plugin-monitor-total__label {
-	color: var(--plugin-monitor-muted);
-}
-
-/* Settings */
-.plugin-monitor-card {
-	margin-top: 16px;
 }
 
 .plugin-monitor-card h2 {

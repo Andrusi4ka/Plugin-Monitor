@@ -13,7 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Plugin_Monitor_Schema {
 
-	const VERSION = '3';
+	const VERSION = '8';
+
+	/**
+	 * Until version 4 the centre looked up each plugin's latest release on
+	 * GitHub. Its column "repository" stays: beacon 1.2.0 fills it now.
+	 */
+	const GITHUB_COLUMNS = array( 'latest_version', 'latest_checked' );
+	const GITHUB_HOOK    = 'plugin_monitor_github';
 	const OPTION  = 'plugin_monitor_db_version';
 	const TABLES  = array( 'sites', 'plugins', 'installations', 'events' );
 
@@ -37,6 +44,7 @@ class Plugin_Monitor_Schema {
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		dbDelta( array( self::sites(), self::plugins(), self::installations(), self::events() ) );
 		self::drop_names();
+		self::drop_github();
 		// Remembered only once the tables are there: otherwise tried again.
 		if ( self::is_installed() ) {
 			update_option( self::OPTION, self::VERSION );
@@ -52,6 +60,20 @@ class Plugin_Monitor_Schema {
 		if ( in_array( 'user_login', $wpdb->get_col( "DESCRIBE {$table}" ), true ) ) { // phpcs:ignore WordPress.DB -- own table name.
 			$wpdb->query( "ALTER TABLE {$table} DROP COLUMN user_login" ); // phpcs:ignore WordPress.DB -- own table name.
 		}
+	}
+
+	/**
+	 * Until version 4 the centre knew each plugin's latest release: the
+	 * centre now only shows what the sites report, so that is gone.
+	 */
+	private static function drop_github() {
+		global $wpdb;
+		$table   = self::table( 'plugins' );
+		$columns = array_intersect( self::GITHUB_COLUMNS, $wpdb->get_col( "DESCRIBE {$table}" ) ); // phpcs:ignore WordPress.DB -- own table name.
+		foreach ( $columns as $column ) {
+			$wpdb->query( "ALTER TABLE {$table} DROP COLUMN {$column}" ); // phpcs:ignore WordPress.DB -- own table name, a column from a fixed list.
+		}
+		wp_clear_scheduled_hook( self::GITHUB_HOOK );
 	}
 
 	/**
@@ -97,8 +119,11 @@ class Plugin_Monitor_Schema {
 	}
 
 	/**
-	 * A plugin of one's own. repository and latest_version are never taken
-	 * from a site's signal: they are set here, in the centre.
+	 * A plugin of one's own, as the sites report it. From beacon 1.2.0 on also
+	 * what it says of itself: description, author (its main file), repository,
+	 * requires, requires_php, tested and changelog (JSON; its readme.txt) and
+	 * screenshots (JSON; the pictures of its README.md), as the site with the
+	 * newest version (info_version) gave them.
 	 */
 	private static function plugins() {
 		global $wpdb;
@@ -106,9 +131,15 @@ class Plugin_Monitor_Schema {
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			slug varchar(100) NOT NULL,
 			name varchar(191) NOT NULL DEFAULT '',
+			description varchar(1000) NOT NULL DEFAULT '',
+			author varchar(191) NOT NULL DEFAULT '',
 			repository varchar(191) NOT NULL DEFAULT '',
-			latest_version varchar(50) NOT NULL DEFAULT '',
-			latest_checked datetime DEFAULT NULL,
+			requires varchar(50) NOT NULL DEFAULT '',
+			requires_php varchar(50) NOT NULL DEFAULT '',
+			tested varchar(50) NOT NULL DEFAULT '',
+			changelog text,
+			screenshots text,
+			info_version varchar(50) NOT NULL DEFAULT '',
 			first_seen datetime NOT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY slug (slug)
@@ -117,7 +148,8 @@ class Plugin_Monitor_Schema {
 
 	/**
 	 * A plugin on a site. access: users who may use it per role (JSON);
-	 * other_access: how many of them are not administrators.
+	 * other_access: how many of them are not administrators; available_version:
+	 * the newer version WordPress on the site offers to update to (beacon 1.2.0).
 	 */
 	private static function installations() {
 		global $wpdb;
@@ -127,6 +159,7 @@ class Plugin_Monitor_Schema {
 			plugin_id bigint(20) unsigned NOT NULL,
 			version varchar(50) NOT NULL DEFAULT '',
 			previous_version varchar(50) NOT NULL DEFAULT '',
+			available_version varchar(50) NOT NULL DEFAULT '',
 			status varchar(20) NOT NULL DEFAULT '',
 			access text NOT NULL,
 			other_access int(10) unsigned NOT NULL DEFAULT 0,

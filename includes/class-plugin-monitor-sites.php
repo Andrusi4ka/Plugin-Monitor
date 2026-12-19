@@ -14,7 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Plugin_Monitor_Sites {
 
 	const STATUS_FOLLOWED = 'followed';
-	const STATUS_IGNORED  = 'ignored';
+
+	/**
+	 * Set by the button "Ignore this site" before version 0.4.0. Such a site
+	 * stays ignored: its signals are dropped and its data stays erased.
+	 */
+	const STATUS_IGNORED = 'ignored';
 
 	/**
 	 * @param string $uid The site's own id.
@@ -98,20 +103,6 @@ class Plugin_Monitor_Sites {
 	public static function update( $id, $data ) {
 		global $wpdb;
 		$wpdb->update( Plugin_Monitor_Schema::table( 'sites' ), $data, array( 'id' => $id ) );
-	}
-
-	/**
-	 * Stop following a site and erase what is known of it. The row stays,
-	 * with the address only, so its next signals are recognised and dropped.
-	 *
-	 * @param int $id Site.
-	 */
-	public static function ignore( $id ) {
-		global $wpdb;
-		$empty = array( 'wp_version' => '', 'php_version' => '', 'environment' => '' );
-		self::update( $id, array( 'status' => self::STATUS_IGNORED ) + $empty );
-		$wpdb->delete( Plugin_Monitor_Schema::table( 'events' ), array( 'site_id' => $id ) );
-		$wpdb->delete( Plugin_Monitor_Schema::table( 'installations' ), array( 'site_id' => $id ) );
 	}
 
 	/**

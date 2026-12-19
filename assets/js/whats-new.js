@@ -1,5 +1,5 @@
 /**
- * Plugin Monitor: the "What's new" window.
+ * Plugin Monitor: the "What's new" window (modal.js).
  * Opens by itself on the plugin's screens, or from the Dashboard notice.
  * Closing it (or dismissing the notice) tells the server it was seen.
  */
@@ -7,7 +7,7 @@
 	'use strict';
 
 	var config = window.pluginMonitorWhatsNew || {};
-	var modal, notice, lastFocus = null, reported = false;
+	var modal, notice, reported = false;
 
 	function markSeen() {
 		if ( reported ) {
@@ -20,36 +20,15 @@
 		fetch( config.ajaxUrl, { method: 'POST', body: body, credentials: 'same-origin' } );
 	}
 
-	function open() {
-		lastFocus = document.activeElement;
-		modal.hidden = false;
-		document.body.classList.add( 'plugin-monitor-news-is-open' );
-		modal.querySelector( '.plugin-monitor-news__done' ).focus();
-	}
-
-	function close() {
-		modal.hidden = true;
-		document.body.classList.remove( 'plugin-monitor-news-is-open' );
+	function closed() {
 		if ( notice ) {
 			notice.remove();
 		}
 		markSeen();
-		if ( lastFocus && lastFocus.focus && document.body.contains( lastFocus ) ) {
-			lastFocus.focus();
-		}
 	}
 
-	function bindModal() {
-		modal.addEventListener( 'click', function ( event ) {
-			if ( event.target.closest( '.plugin-monitor-news__done, .plugin-monitor-news__close, .plugin-monitor-news__backdrop' ) ) {
-				close();
-			}
-		} );
-		document.addEventListener( 'keydown', function ( event ) {
-			if ( 'Escape' === event.key && ! modal.hidden ) {
-				close();
-			}
-		} );
+	function open() {
+		window.pluginMonitorModal.open( modal, modal.querySelector( '.plugin-monitor-news__done' ), closed );
 	}
 
 	function bindNotice() {
@@ -71,8 +50,6 @@
 		if ( ! modal ) {
 			return;
 		}
-		document.body.appendChild( modal );
-		bindModal();
 		bindNotice();
 		if ( config.autoOpen ) {
 			open();

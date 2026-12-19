@@ -30,7 +30,7 @@ class Plugin_Monitor_Changelog {
 	 * @return array
 	 */
 	public static function parse( $readme ) {
-		$section = self::section( $readme );
+		$section  = self::section( $readme );
 		$versions = array();
 		$current  = null;
 		foreach ( explode( "\n", $section ) as $line ) {

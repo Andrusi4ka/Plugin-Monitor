@@ -1,0 +1,118 @@
+/* Plugin Monitor: a window over the page (assets/js/modal.js), shared by
+   a plugin's details and "What's new". Outside .plugin-monitor once open:
+   own colours. */
+body.plugin-monitor-modal-is-open {
+	overflow: hidden;
+}
+
+.plugin-monitor-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100050;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+.plugin-monitor-modal[hidden] {
+	display: none;
+}
+
+.plugin-monitor-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.plugin-monitor-modal__box {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: min(640px, 100%);
+	max-height: 100%;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+	color: #1d2327;
+}
+
+.plugin-monitor-modal__head {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 12px 8px 20px;
+}
+
+.plugin-monitor-modal__head > div {
+	flex: 1;
+	min-width: 0;
+}
+
+.plugin-monitor-modal__title {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+.plugin-monitor-modal__close {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	align-self: flex-start;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: #50575e;
+	cursor: pointer;
+}
+
+/* No frame when the window opens with the focus here: only from the keyboard. */
+.plugin-monitor-modal__close:focus {
+	outline: 0;
+}
+
+.plugin-monitor-modal__close:hover,
+.plugin-monitor-modal__close:focus-visible {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+.plugin-monitor-modal__close:focus-visible {
+	box-shadow: 0 0 0 2px #2271b1;
+}
+
+.plugin-monitor-modal__body {
+	flex: 1;
+	padding: 16px 20px;
+	overflow-y: auto;
+	line-height: 1.6;
+}
+
+.plugin-monitor-modal__body p {
+	margin: 0 0 12px;
+}
+
+.plugin-monitor-modal__body ul {
+	margin: 0;
+	padding-left: 20px;
+	list-style: disc;
+}
+
+.plugin-monitor-modal__body li {
+	margin: 0 0 6px;
+}
+
+.plugin-monitor-modal__foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px 20px;
+	border-top: 1px solid #dcdcde;
+}

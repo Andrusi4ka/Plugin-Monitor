@@ -89,8 +89,8 @@ class Plugin_Monitor_Whats_New {
 		if ( ! self::place() || ! self::entries() ) {
 			return;
 		}
-		plugin_monitor_enqueue_style( 'whats-new' );
-		$handle = plugin_monitor_enqueue_script( 'whats-new' );
+		plugin_monitor_enqueue_style( 'whats-new', array( 'modal' ) );
+		$handle = plugin_monitor_enqueue_script( 'whats-new', array( 'modal' ) );
 		wp_localize_script(
 			$handle,
 			'pluginMonitorWhatsNew',

@@ -3,7 +3,7 @@
 
 class Test_Plugin_Monitor_Upkeep extends Plugin_Monitor_TestCase {
 
-	const HOOKS = array( Plugin_Monitor_Cleanup::HOOK, Plugin_Monitor_Github::HOOK );
+	const HOOKS = array( Plugin_Monitor_Cleanup::HOOK );
 
 	/**
 	 * @return bool[] Which daily tasks are scheduled.
@@ -14,15 +14,15 @@ class Test_Plugin_Monitor_Upkeep extends Plugin_Monitor_TestCase {
 
 	public function test_the_daily_tasks_come_and_go_with_the_plugin() {
 		Plugin_Monitor_Schedule::unschedule();
-		$this->assertSame( array( false, false ), $this->scheduled() );
+		$this->assertSame( array( false ), $this->scheduled() );
 		Plugin_Monitor_Schedule::schedule();
-		$this->assertSame( array( true, true ), $this->scheduled() );
+		$this->assertSame( array( true ), $this->scheduled() );
 		$this->assertSame( 'daily', wp_get_schedule( Plugin_Monitor_Cleanup::HOOK ) );
 		$first = wp_next_scheduled( Plugin_Monitor_Cleanup::HOOK );
 		Plugin_Monitor_Schedule::schedule();
 		$this->assertSame( $first, wp_next_scheduled( Plugin_Monitor_Cleanup::HOOK ) );
 		do_action( 'deactivate_' . plugin_basename( PLUGIN_MONITOR_FILE ) );
-		$this->assertSame( array( false, false ), $this->scheduled() );
+		$this->assertSame( array( false ), $this->scheduled() );
 	}
 
 	public function test_each_daily_task_does_its_work() {

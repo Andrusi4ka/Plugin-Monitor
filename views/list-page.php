@@ -1,13 +1,13 @@
 <?php
 /**
- * A page with one list: sites or events.
+ * A page with one list: events. The list writes its own search, page
+ * numbers and filters.
  *
  * @package Plugin_Monitor
  *
- * @var string               $title  Heading.
- * @var string               $page   Page slug.
- * @var string               $search Label of the search box.
- * @var Plugin_Monitor_Table $table  The list, its items prepared.
+ * @var string               $title Heading.
+ * @var string               $page  Page slug.
+ * @var Plugin_Monitor_Table $table The list, its items prepared.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,12 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap plugin-monitor plugin-monitor--wide">
 	<h1><?php echo esc_html( $title ); ?></h1>
-	<?php Plugin_Monitor_Notices::show(); ?>
 	<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
 		<input type="hidden" name="page" value="<?php echo esc_attr( $page ); ?>">
-		<?php
-		$table->search_box( $search, 'plugin-monitor' );
-		$table->display();
-		?>
+		<?php $table->display(); ?>
 	</form>
 </div>

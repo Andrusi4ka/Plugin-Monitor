@@ -78,11 +78,12 @@ class Plugin_Monitor_Installations {
 	 */
 	private static function reported( $plugin ) {
 		return array(
-			'version'      => $plugin['version'],
-			'status'       => $plugin['status'],
-			'access'       => wp_json_encode( (object) $plugin['access'] ),
-			'other_access' => self::other_access( $plugin['access'] ),
-			'last_seen'    => plugin_monitor_datetime(),
+			'version'           => $plugin['version'],
+			'available_version' => isset( $plugin['available'] ) ? $plugin['available'] : '',
+			'status'            => $plugin['status'],
+			'access'            => wp_json_encode( (object) $plugin['access'] ),
+			'other_access'      => self::other_access( $plugin['access'] ),
+			'last_seen'         => plugin_monitor_datetime(),
 		);
 	}
 

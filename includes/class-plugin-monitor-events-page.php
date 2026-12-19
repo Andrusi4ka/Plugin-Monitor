@@ -32,10 +32,9 @@ class Plugin_Monitor_Events_Page {
 		plugin_monitor_view(
 			'list-page',
 			array(
-				'title'  => __( 'Events', 'plugin-monitor' ),
-				'page'   => self::SLUG,
-				'search' => __( 'Search addresses', 'plugin-monitor' ),
-				'table'  => $table,
+				'title' => __( 'Events', 'plugin-monitor' ),
+				'page'  => self::SLUG,
+				'table' => $table,
 			)
 		);
 	}

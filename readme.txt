@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,12 +15,23 @@ Your plugins carry a small beacon. A site with one of them appears here by
 itself and reports once a day, and whenever one of the plugins is installed,
 activated, updated, deactivated or deleted.
 
-* Overview: what needs an update, which sites are out of contact.
-* Sites: versions, plugins, and whether others than administrators may use them.
-* Plugins: the latest release on GitHub and where older ones are in use.
+* Overview: your plugins as cards, with a search: each with its latest version, on how many sites it is and on how many it needs an update.
+* A plugin's sites: the version each runs and since when, and which need an update.
 * Events: what happened, when, and the role of whoever did it.
 
+It only shows: nothing on the sites can be started or changed from here.
+
 == Changelog ==
+
+= 0.4.0 =
+* The centre only shows what the sites report. Gone: Ask now, Update, Ignore this site and the GitHub repository of each plugin. The centre now asks no site and not GitHub.
+* Sites ignored before stay ignored.
+* The Overview shows your plugins as cards, like the ones WordPress shows when you add a plugin, with a search. Each card leads to the plugin's sites: the version each runs, since when, and "Needs an update". The pages Sites and Plugins are gone.
+* The latest version of a plugin is the highest one a site runs or is offered by WordPress there. Beacon 1.2.0 reports the latter, and also what the plugin says of itself: the cards show its description and author, and its name opens its details in tabs (Description, Screenshots, Changelog): what it needs, the screenshots of its README, its latest changes and its releases on GitHub. The browser loads the screenshots from GitHub, from the release tagged v + the version.
+* A plugin's sites as a table: version, installed, updated (dates), whether it is up to date, active, not active or deleted (since when), the last contact, who may use it per role. Sorting by the columns, a search by address, 50 a page. A site's name leads to its events.
+* Events look the same, in plain text: sorting, the search and the page numbers in one row. A site is found by its address in the search; the filter with one site is gone.
+* No more "New site" events: a site's first report told nothing the tables do not. "First report" is now "Found on the site".
+* Settings has a Help tab: how the centre works, its pages, how to set it up or move it, and how to add the beacon to a plugin. In English or Ukrainian, as the user chose.
 
 = 0.3.0 =
 * No user names any more: events show only the role of whoever made the change. The names stored so far are erased, and names that older plugins still send are not taken in.

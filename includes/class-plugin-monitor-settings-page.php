@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Monitor → Settings: the user's language, roles, the history's
- * length and the centre's address for GitHub. Site managers only.
+ * length and the centre's address for GitHub; and the help. Site managers only.
  *
  * @package Plugin_Monitor
  */
@@ -60,6 +60,7 @@ class Plugin_Monitor_Settings_Page {
 		if ( false !== strpos( (string) $hook, self::PAGE ) ) {
 			plugin_monitor_enqueue_script( 'unsaved' );
 			plugin_monitor_enqueue_script( 'copy' );
+			plugin_monitor_enqueue_style( 'help' );
 		}
 	}
 
@@ -70,6 +71,7 @@ class Plugin_Monitor_Settings_Page {
 		plugin_monitor_view(
 			'settings-page',
 			array(
+				'tab'     => 'help' === plugin_monitor_query_value( 'tab' ) ? 'help' : 'settings',
 				'roles'   => wp_roles()->roles,
 				'allowed' => Plugin_Monitor_Roles::allowed(),
 			) + self::connection()

@@ -61,7 +61,7 @@ class Test_Plugin_Monitor_Language extends Plugin_Monitor_TestCase {
 		foreach ( array_merge( glob( PLUGIN_MONITOR_DIR . 'includes/*.php' ), glob( PLUGIN_MONITOR_DIR . 'views/*.php' ) ) as $path ) {
 			$texts = array_merge( $texts, $this->texts( $path ) );
 		}
-		$this->assertGreaterThan( 120, count( array_unique( $texts ) ) );
+		$this->assertGreaterThan( 80, count( array_unique( $texts ) ) );
 		$this->assertSame( array(), array_values( array_diff( $texts, array_keys( $this->ukrainian() ) ) ), 'missing' );
 		$this->assertSame( array(), array_values( array_diff( array_keys( $this->ukrainian() ), $texts ) ), 'no longer used' );
 	}
@@ -99,15 +99,31 @@ class Test_Plugin_Monitor_Language extends Plugin_Monitor_TestCase {
 	public function test_the_pages_speak_it() {
 		$this->send( $this->signal() );
 		$this->choose( 'uk' );
-		$sites = get_echo( array( 'Plugin_Monitor_Sites_Page', 'render' ) );
-		foreach ( array( '<h1>Сайти</h1>', 'Останній зв’язок', '1 запис', 'тому</time>', 'Новий' ) as $text ) {
-			$this->assertStringContainsString( $text, $sites );
+		$overview = get_echo( array( 'Plugin_Monitor_Overview_Page', 'render' ) );
+		foreach ( array( 'Шукати плагіни', 'Актуальна версія', 'На 1 сайті', 'тому</time>' ) as $text ) {
+			$this->assertStringContainsString( $text, $overview );
 		}
 		$settings = get_echo( array( 'Plugin_Monitor_Settings_Page', 'render' ) );
 		$this->assertStringContainsString( 'Зберегти зміни', $settings );
 		$this->assertMatchesRegularExpression( "/value=\"uk\" lang=\"uk\"\s+selected='selected'/", $settings );
 		// WordPress's own texts elsewhere stay as they are.
 		$this->assertSame( '1 item', sprintf( _n( '%s item', '%s items', 1 ), 1 ) );
+	}
+
+	public function test_the_help_speaks_it_and_has_no_secret() {
+		$_GET = array( 'tab' => 'help' );
+		$this->choose( 'uk' );
+		$help = get_echo( array( 'Plugin_Monitor_Settings_Page', 'render' ) );
+		$this->assertStringContainsString( 'Як змінити центр', $help );
+		$this->assertStringContainsString( 'nav-tab-active" aria-current="page">Довідка', $help );
+		$this->assertStringNotContainsString( 'Зберегти зміни', $help, 'the settings stay on their tab' );
+		$this->assertStringNotContainsString( Plugin_Monitor_Keys::public_key(), $help );
+		$this->choose( 'en' );
+		$this->assertStringContainsString( 'Changing the centre', get_echo( array( 'Plugin_Monitor_Settings_Page', 'render' ) ) );
+		$_GET = array();
+		foreach ( array_keys( Plugin_Monitor_Language::names() ) as $language ) {
+			$this->assertFileExists( PLUGIN_MONITOR_DIR . "views/help/$language.php", 'a help for every language' );
+		}
 	}
 
 	public function test_without_a_choice_it_is_wordpress_s() {

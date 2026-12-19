@@ -26,6 +26,24 @@ class Plugin_Monitor_Time {
 	}
 
 	/**
+	 * A day as HTML: the date, the exact moment in the tooltip.
+	 *
+	 * @param string|null $datetime From a table (UTC).
+	 * @return string Safe HTML.
+	 */
+	public static function day( $datetime ) {
+		if ( ! $datetime ) {
+			return '—';
+		}
+		$time   = strtotime( $datetime . ' UTC' );
+		$format = '' === Plugin_Monitor_Language::chosen()
+			? get_option( 'date_format' )
+			/* translators: a date in numbers, see php.net/datetime.format. */
+			: __( 'Y-m-d', 'plugin-monitor' );
+		return '<time datetime="' . esc_attr( gmdate( 'c', $time ) ) . '" title="' . esc_attr( self::moment( $datetime ) ) . '">' . esc_html( wp_date( $format, $time ) ) . '</time>';
+	}
+
+	/**
 	 * In this site's time zone. WordPress's own format has the names of months
 	 * in WordPress's language, so a language chosen here brings its own.
 	 *

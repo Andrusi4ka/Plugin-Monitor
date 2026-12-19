@@ -24,23 +24,37 @@ function plugin_monitor_asset_version( $path ) {
 /**
  * Enqueue one of the plugin's stylesheets.
  *
- * @param string $name File name in assets/css, without ".css".
+ * @param string $name  File name in assets/css, without ".css".
+ * @param array  $needs Other stylesheets of the plugin it builds on.
  */
-function plugin_monitor_enqueue_style( $name ) {
+function plugin_monitor_enqueue_style( $name, $needs = array() ) {
+	array_map( 'plugin_monitor_enqueue_style', $needs );
 	$path = 'assets/css/' . $name . '.css';
-	wp_enqueue_style( 'plugin-monitor-' . $name, PLUGIN_MONITOR_URL . $path, array(), plugin_monitor_asset_version( $path ) );
+	wp_enqueue_style( 'plugin-monitor-' . $name, PLUGIN_MONITOR_URL . $path, plugin_monitor_handles( $needs ), plugin_monitor_asset_version( $path ) );
 }
 
 /**
  * Enqueue one of the plugin's scripts (in the footer).
  *
- * @param string $name File name in assets/js, without ".js".
+ * @param string $name  File name in assets/js, without ".js".
+ * @param array  $needs Other scripts of the plugin it uses.
  * @return string The script handle.
  */
-function plugin_monitor_enqueue_script( $name ) {
+function plugin_monitor_enqueue_script( $name, $needs = array() ) {
+	array_map( 'plugin_monitor_enqueue_script', $needs );
 	$path = 'assets/js/' . $name . '.js';
-	wp_enqueue_script( 'plugin-monitor-' . $name, PLUGIN_MONITOR_URL . $path, array(), plugin_monitor_asset_version( $path ), true );
+	wp_enqueue_script( 'plugin-monitor-' . $name, PLUGIN_MONITOR_URL . $path, plugin_monitor_handles( $needs ), plugin_monitor_asset_version( $path ), true );
 	return 'plugin-monitor-' . $name;
+}
+
+/**
+ * The handles of some of the plugin's assets.
+ *
+ * @param array $names File names, without the extension.
+ * @return array
+ */
+function plugin_monitor_handles( $names ) {
+	return preg_replace( '/^/', 'plugin-monitor-', $names );
 }
 
 /**
@@ -73,6 +87,20 @@ function plugin_monitor_datetime( $time = null ) {
  */
 function plugin_monitor_admin_url( $page, $args = array() ) {
 	return add_query_arg( array( 'page' => $page ) + $args, admin_url( 'admin.php' ) );
+}
+
+/**
+ * A site's address as a link to its events: the address goes into the
+ * search of Events, so it can be cleared or changed there.
+ *
+ * @param string $url    Site.
+ * @param int    $plugin Only this plugin's events; 0 for all.
+ * @return string Safe HTML.
+ */
+function plugin_monitor_site_link( $url, $plugin = 0 ) {
+	$host = Plugin_Monitor_Labels::host( $url );
+	$args = array_filter( array( 's' => $host, 'plugin' => (int) $plugin ) );
+	return '<a href="' . esc_url( plugin_monitor_admin_url( Plugin_Monitor_Events_Page::SLUG, $args ) ) . '">' . esc_html( $host ) . '</a>';
 }
 
 /**

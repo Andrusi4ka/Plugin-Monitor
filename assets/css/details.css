@@ -1,0 +1,119 @@
+/* Plugin Monitor: a plugin's details, in a window (modal.css) with tabs
+   (assets/js/details.js). */
+.plugin-monitor-details .plugin-monitor-modal__box {
+	width: min(680px, 100%);
+	height: min(640px, 100%); /* The same on every tab: no jump. */
+}
+
+.plugin-monitor-details .plugin-monitor-icon {
+	width: 64px;
+	height: 64px;
+	border-radius: 14px;
+	font-size: 30px;
+}
+
+.plugin-monitor-details .plugin-monitor-pcard__author {
+	margin: 0;
+}
+
+/* Tabs: the chosen one underlined. */
+.plugin-monitor-details__tabs {
+	display: flex;
+	gap: 4px;
+	padding: 0 20px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.plugin-monitor-details__tabs [role="tab"] {
+	margin: 0 0 -1px;
+	padding: 10px 12px;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	background: none;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.plugin-monitor-details__tabs [role="tab"]:hover,
+.plugin-monitor-details__tabs [role="tab"]:focus-visible {
+	color: #2271b1;
+	outline: 0;
+	box-shadow: inset 0 0 0 2px #2271b1;
+	border-radius: 3px 3px 0 0;
+}
+
+.plugin-monitor-details__tabs [role="tab"]:hover {
+	box-shadow: none;
+}
+
+.plugin-monitor-details__tabs [aria-selected="true"] {
+	border-bottom-color: #2271b1;
+	color: #1d2327;
+}
+
+.plugin-monitor-details__facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 8px;
+	margin: 0 0 12px;
+}
+
+.plugin-monitor-details__facts div {
+	padding: 8px 12px;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.plugin-monitor-details__facts dt {
+	color: #646970;
+	font-size: 12px;
+}
+
+.plugin-monitor-details__facts dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+.plugin-monitor-details [role="tabpanel"] > :first-child {
+	margin-top: 0;
+}
+
+.plugin-monitor-details h4 {
+	margin: 16px 0 4px;
+	font-size: 13px;
+}
+
+/* Screenshots: one under another, the whole width; a click opens the full one. */
+.plugin-monitor-details__shots figure {
+	margin: 0 0 14px;
+}
+
+.plugin-monitor-details__shots a {
+	display: block;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+	background: #f6f7f7;
+}
+
+.plugin-monitor-details__shots img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.plugin-monitor-details__shots figcaption {
+	margin-top: 6px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.plugin-monitor-details .plugin-monitor-tag {
+	display: inline-block;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 11px;
+	line-height: 1.6;
+}

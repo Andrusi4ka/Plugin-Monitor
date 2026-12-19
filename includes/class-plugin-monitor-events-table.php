@@ -1,6 +1,7 @@
 <?php
 /**
- * The history as a list.
+ * The history as a list. A site is found by its address in the search: a
+ * click on one, here or on a plugin's page, puts it there.
  *
  * @package Plugin_Monitor
  */
@@ -26,12 +27,20 @@ class Plugin_Monitor_Events_Table extends Plugin_Monitor_Table {
 	}
 
 	protected function get_sortable_columns() {
-		return array( 'happened_at' => array( 'happened_at', true ) );
+		return array(
+			'happened_at' => array( 'happened_at', true ),
+			'site'        => array( 'site', false ),
+			'plugin'      => array( 'plugin', false ),
+			'what'        => array( 'type', false ),
+		);
+	}
+
+	protected function search_label() {
+		return __( 'Search sites', 'plugin-monitor' );
 	}
 
 	protected function chosen() {
 		return array(
-			'site'   => (int) plugin_monitor_query_value( 'site' ),
 			'plugin' => (int) plugin_monitor_query_value( 'plugin' ),
 			'type'   => plugin_monitor_query_value( 'type' ),
 		);
@@ -46,11 +55,6 @@ class Plugin_Monitor_Events_Table extends Plugin_Monitor_Table {
 	}
 
 	protected function filters() {
-		// Come from one site's page: shown as a filter, to keep or take off.
-		$site = Plugin_Monitor_Site_Query::one( (int) plugin_monitor_query_value( 'site' ) );
-		if ( $site ) {
-			$this->choice( 'site', __( 'All sites', 'plugin-monitor' ), array( $site->id => Plugin_Monitor_Labels::host( $site->url ) ) );
-		}
 		$this->choice( 'type', __( 'All events', 'plugin-monitor' ), Plugin_Monitor_Labels::event_types() );
 		$this->plugin_choice();
 	}
@@ -64,8 +68,7 @@ class Plugin_Monitor_Events_Table extends Plugin_Monitor_Table {
 	}
 
 	protected function column_site( $event ) {
-		$url = plugin_monitor_admin_url( Plugin_Monitor_Sites_Page::SLUG, array( 'site' => (int) $event->site_id ) );
-		return '<a href="' . esc_url( $url ) . '">' . esc_html( Plugin_Monitor_Labels::host( $event->url ) ) . '</a>';
+		return plugin_monitor_site_link( $event->url );
 	}
 
 	protected function column_plugin( $event ) {
@@ -73,7 +76,7 @@ class Plugin_Monitor_Events_Table extends Plugin_Monitor_Table {
 	}
 
 	protected function column_what( $event ) {
-		return '<strong>' . esc_html( Plugin_Monitor_Labels::event_type( $event->type ) ) . '</strong> ' . esc_html( Plugin_Monitor_Labels::event_change( $event ) );
+		return esc_html( trim( Plugin_Monitor_Labels::event_type( $event->type ) . ' ' . Plugin_Monitor_Labels::event_change( $event ) ) ); // Plain text: the tags belong to a plugin's sites.
 	}
 
 	protected function column_who( $event ) {

@@ -17,9 +17,32 @@ class Test_Plugin_Monitor_Center extends Plugin_Monitor_TestCase {
 		Plugin_Monitor_Schema::maybe_upgrade();
 		$row = $this->rows( 'events' )[0];
 		$this->assertObjectNotHasProperty( 'user_login', $row );
-		$this->assertSame( array( 'updated', 'editor', '3' ), array( $row->type, $row->user_role, get_option( Plugin_Monitor_Schema::OPTION ) ) );
+		$this->assertSame( array( 'updated', 'editor', Plugin_Monitor_Schema::VERSION ), array( $row->type, $row->user_role, get_option( Plugin_Monitor_Schema::OPTION ) ) );
 		// Changing a table ends the test's transaction: clean up by hand.
 		$wpdb->query( "DELETE FROM {$table}" );
+		self::commit_transaction();
+	}
+
+	public function test_what_an_earlier_version_knew_from_github_is_dropped() {
+		global $wpdb;
+		$table = Plugin_Monitor_Schema::table( 'plugins' );
+		$this->send( $this->signal() );
+		$wpdb->query( "UPDATE {$table} SET repository = 'a/b'" );
+		$wpdb->query( "ALTER TABLE {$table} ADD latest_version varchar(50) NOT NULL DEFAULT '9', ADD latest_checked datetime DEFAULT NULL" );
+		wp_schedule_event( time(), 'daily', Plugin_Monitor_Schema::GITHUB_HOOK );
+		update_option( Plugin_Monitor_Schema::OPTION, '3' );
+		Plugin_Monitor_Schema::maybe_upgrade();
+		$row = $this->rows( 'plugins' )[0];
+		$this->assertArrayNotHasKey( 'latest_version', (array) $row );
+		$this->assertArrayNotHasKey( 'latest_checked', (array) $row );
+		$this->assertSame( 'a/b', $row->repository, 'the repository typed in before is kept, until a beacon tells it' );
+		$this->assertSame( 'success-screens', $row->slug );
+		$this->assertFalse( wp_next_scheduled( Plugin_Monitor_Schema::GITHUB_HOOK ) );
+		$this->assertSame( Plugin_Monitor_Schema::VERSION, get_option( Plugin_Monitor_Schema::OPTION ) );
+		// Changing a table ends the test's transaction: clean up by hand.
+		foreach ( Plugin_Monitor_Schema::TABLES as $name ) {
+			$wpdb->query( 'DELETE FROM ' . Plugin_Monitor_Schema::table( $name ) );
+		}
 		self::commit_transaction();
 	}
 

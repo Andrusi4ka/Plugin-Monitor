@@ -40,6 +40,59 @@ class Plugin_Monitor_Plugins {
 	}
 
 	/**
+	 * The plugins as the Overview shows them, by name.
+	 *
+	 * @param string $search Part of the name; '' for all.
+	 * @return object[] Rows, each with what release() adds.
+	 */
+	public static function cards( $search = '' ) {
+		global $wpdb;
+		$table         = Plugin_Monitor_Schema::table( 'plugins' );
+		$plugins       = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE name LIKE %s ORDER BY name", '%' . $wpdb->esc_like( $search ) . '%' ) );
+		$installations = Plugin_Monitor_Site_Query::installations();
+		foreach ( $plugins as $plugin ) {
+			self::release( $plugin, wp_list_filter( $installations, array( 'plugin_id' => $plugin->id ) ) );
+		}
+		return $plugins;
+	}
+
+	/**
+	 * Add to a plugin on how many sites it is (sites), its newest version
+	 * (latest) and on how many sites an older one runs (outdated).
+	 *
+	 * The newest version is the highest one a site runs or is offered by
+	 * WordPress there. Only a site with beacon 1.2.0 or later tells the
+	 * latter: until then a release is known once a site runs it.
+	 *
+	 * @param object   $plugin        Row.
+	 * @param object[] $installations Its own, from Plugin_Monitor_Site_Query::installations().
+	 */
+	public static function release( $plugin, $installations ) {
+		$latest = '';
+		foreach ( $installations as $installation ) {
+			foreach ( array( $installation->version, $installation->available_version ) as $version ) {
+				$latest = version_compare( $version, $latest, '>' ) ? $version : $latest;
+			}
+		}
+		$outdated = 0;
+		foreach ( $installations as $installation ) {
+			$outdated += (int) self::is_outdated( $installation, $latest );
+		}
+		$plugin->sites    = count( $installations );
+		$plugin->latest   = $latest;
+		$plugin->outdated = $outdated;
+	}
+
+	/**
+	 * @param object $installation Row with version.
+	 * @param string $latest       release()'s.
+	 * @return bool
+	 */
+	public static function is_outdated( $installation, $latest ) {
+		return version_compare( $installation->version, $latest, '<' );
+	}
+
+	/**
 	 * @param int $id Plugin.
 	 * @return object|null Row.
 	 */
@@ -49,6 +102,68 @@ class Plugin_Monitor_Plugins {
 		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ) );
 	}
 
+	/** What a plugin says of itself, as Plugin_Monitor_Signal_Items::about() gives it. */
+	const ABOUT = array( 'description', 'author', 'repository', 'requires', 'requires_php', 'tested', 'changelog', 'screenshots' );
+
+	/**
+	 * Keep what a plugin says of itself as the site with its newest version
+	 * tells it: a release may change it.
+	 *
+	 * @param int   $id     Plugin.
+	 * @param array $plugin From the signal.
+	 */
+	public static function describe( $id, $plugin ) {
+		$now = array_intersect_key( $plugin, array_flip( self::ABOUT ) );
+		if ( 'deleted' === $plugin['status'] || ! array_filter( $now ) ) {
+			return; // Beacon before 1.2.0, or nothing left to read.
+		}
+		$row = self::get( $id );
+		if ( ! $row || version_compare( $plugin['version'], $row->info_version, '<' ) ) {
+			return;
+		}
+		$now['changelog']    = wp_json_encode( $now['changelog'] );
+		$now['screenshots']  = wp_json_encode( $now['screenshots'] );
+		$now['info_version'] = $plugin['version'];
+		$before              = array_intersect_key( (array) $row, $now );
+		ksort( $now );
+		ksort( $before );
+		if ( $before !== $now ) {
+			self::update( $id, $now );
+		}
+	}
+
+	/**
+	 * @param object $plugin Row.
+	 * @return array[] Its changelog: version, notes; newest first.
+	 */
+	public static function changelog( $plugin ) {
+		$changelog = json_decode( (string) $plugin->changelog, true );
+		return is_array( $changelog ) ? $changelog : array();
+	}
+
+	/**
+	 * Its README's pictures where GitHub serves them, as they were in the
+	 * release that told them. Only a public repository shows them.
+	 *
+	 * @param object $plugin Row.
+	 * @return array[] url, caption.
+	 */
+	public static function screenshots( $plugin ) {
+		$list = json_decode( (string) $plugin->screenshots, true );
+		$out  = array();
+		if ( '' === $plugin->repository || '' === $plugin->info_version || ! is_array( $list ) ) {
+			return $out;
+		}
+		foreach ( $list as $shot ) {
+			$path  = implode( '/', array_map( 'rawurlencode', explode( '/', $shot['path'] ) ) );
+			$out[] = array(
+				'url'     => 'https://raw.githubusercontent.com/' . $plugin->repository . '/v' . rawurlencode( $plugin->info_version ) . '/' . $path,
+				'caption' => $shot['caption'],
+			);
+		}
+		return $out;
+	}
+
 	/**
 	 * @param int   $id   Plugin.
 	 * @param array $data Columns to change.
@@ -56,26 +171,6 @@ class Plugin_Monitor_Plugins {
 	public static function update( $id, $data ) {
 		global $wpdb;
 		$wpdb->update( Plugin_Monitor_Schema::table( 'plugins' ), $data, array( 'id' => $id ) );
-	}
-
-	/**
-	 * How many sites run each version of a plugin, newest first.
-	 *
-	 * @param int $id Plugin.
-	 * @return array version => sites.
-	 */
-	public static function versions( $id ) {
-		global $wpdb;
-		$table = Plugin_Monitor_Schema::table( 'installations' );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT version, COUNT(*) AS sites FROM {$table} WHERE plugin_id = %d AND status <> 'deleted' GROUP BY version", $id ) );
-		$out   = array_map( 'intval', wp_list_pluck( $rows, 'sites', 'version' ) );
-		uksort(
-			$out,
-			function ( $a, $b ) {
-				return version_compare( (string) $b, (string) $a );
-			}
-		);
-		return $out;
 	}
 
 	/**

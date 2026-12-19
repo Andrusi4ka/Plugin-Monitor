@@ -22,8 +22,7 @@ class Plugin_Monitor_Labels {
 			'deactivated'   => __( 'Deactivated', 'plugin-monitor' ),
 			'deleted'       => __( 'Deleted', 'plugin-monitor' ),
 			'update_failed' => __( 'Update failed', 'plugin-monitor' ),
-			'found'         => __( 'First report', 'plugin-monitor' ),
-			'site_added'    => __( 'New site', 'plugin-monitor' ),
+			'found'         => __( 'Found on the site', 'plugin-monitor' ),
 			'wp_changed'    => __( 'WordPress version', 'plugin-monitor' ),
 			'php_changed'   => __( 'PHP version', 'plugin-monitor' ),
 		);
@@ -43,13 +42,10 @@ class Plugin_Monitor_Labels {
 	 * @return string E.g. "1.2.0 → 1.3.0"; '' when there is nothing to add.
 	 */
 	public static function event_change( $event ) {
-		if ( 'site_added' === $event->type ) {
-			/* translators: %s: address. */
-			return '' === $event->old_value ? '' : sprintf( __( 'formerly %s', 'plugin-monitor' ), $event->old_value );
-		}
+		// Kept from before version 0.4.0, when the centre could start updates:
+		// the version that stayed. new_value holds a reason code, not a version.
 		if ( 'update_failed' === $event->type ) {
-			$reasons = Plugin_Monitor_Notices::remote();
-			return $event->old_value . ( isset( $reasons[ $event->new_value ] ) ? ' – ' . $reasons[ $event->new_value ] : '' );
+			return $event->old_value;
 		}
 		return implode( ' → ', array_filter( array( $event->old_value, $event->new_value ), 'strlen' ) );
 	}
@@ -60,7 +56,7 @@ class Plugin_Monitor_Labels {
 	 */
 	public static function event_by( $event ) {
 		// What a site reports or the centre notices has nobody behind it.
-		if ( in_array( $event->type, array( 'site_added', 'found', 'wp_changed', 'php_changed' ), true ) ) {
+		if ( in_array( $event->type, array( 'found', 'wp_changed', 'php_changed' ), true ) ) {
 			return '—';
 		}
 		if ( 'center' === $event->source ) {
@@ -70,19 +66,6 @@ class Plugin_Monitor_Labels {
 			return __( 'automatically', 'plugin-monitor' );
 		}
 		return '' === $event->user_role ? __( 'unknown', 'plugin-monitor' ) : self::role( $event->user_role );
-	}
-
-	/**
-	 * @return array Site state => label, for the filter.
-	 */
-	public static function site_states() {
-		return array(
-			'outdated' => __( 'Needs an update', 'plugin-monitor' ),
-			'silent'   => __( 'No contact', 'plugin-monitor' ),
-			'access'   => __( 'Not only administrators', 'plugin-monitor' ),
-			'new'      => __( 'New', 'plugin-monitor' ),
-			'ignored'  => __( 'Ignored', 'plugin-monitor' ),
-		);
 	}
 
 	/**
@@ -104,18 +87,6 @@ class Plugin_Monitor_Labels {
 			return $usual[ $role ];
 		}
 		return '' === $name ? ucfirst( str_replace( array( '_', '-' ), ' ', $role ) ) : $name;
-	}
-
-	/**
-	 * @param string $json The "access" column.
-	 * @return string "Administrator: 2, Editor: 3".
-	 */
-	public static function access( $json ) {
-		$out = array();
-		foreach ( (array) json_decode( $json, true ) as $role => $users ) {
-			$out[] = self::role( $role ) . ': ' . number_format_i18n( $users );
-		}
-		return implode( ', ', $out );
 	}
 
 	/**

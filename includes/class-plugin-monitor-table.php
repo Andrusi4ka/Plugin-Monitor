@@ -1,7 +1,9 @@
 <?php
 /**
- * What the plugin's lists have in common: pages, search, filters. Loaded
- * only on the pages that show one.
+ * What the plugin's lists have in common: pages, search, filters, and the
+ * look of a plugin's sites (grey headings, lines between the columns). On
+ * top, the search, the filters and the page numbers in one row.
+ * Loaded only on the pages that show one.
  *
  * @package Plugin_Monitor
  */
@@ -32,6 +34,15 @@ abstract class Plugin_Monitor_Table extends WP_List_Table {
 	 * @return array The filters chosen in the address.
 	 */
 	abstract protected function chosen();
+
+	/**
+	 * @return string Label of the search box.
+	 */
+	abstract protected function search_label();
+
+	protected function get_table_classes() {
+		return array_merge( parent::get_table_classes(), array( 'plugin-monitor-table' ) );
+	}
 
 	public function prepare_items() {
 		$args  = $this->chosen() + array( 'search' => plugin_monitor_query_value( 's' ) );
@@ -71,14 +82,34 @@ abstract class Plugin_Monitor_Table extends WP_List_Table {
 	 * @param string $which "top" or "bottom".
 	 */
 	protected function display_tablenav( $which ) {
+		if ( 'top' === $which ) {
+			echo '<div class="plugin-monitor-toolbar"><div class="plugin-monitor-toolbar__start">';
+			$this->search();
+			$this->extra_tablenav( $which );
+			echo '</div>';
+		}
 		echo '<div class="tablenav ' . esc_attr( $which ) . '">';
-		$this->extra_tablenav( $which );
 		Plugin_Monitor_Paging_Texts::around(
 			function () use ( $which ) {
 				$this->pagination( $which );
 			}
 		);
 		echo '<br class="clear"></div>';
+		echo 'top' === $which ? '</div>' : '';
+	}
+
+	/**
+	 * The search box. The first button of the form: Enter in it searches,
+	 * the filters chosen and the order go along.
+	 */
+	private function search() {
+		$keep = array();
+		foreach ( array( 'orderby', 'order' ) as $name ) {
+			$keep[ $name ] = sanitize_key( plugin_monitor_query_value( $name ) );
+		}
+		$label = $this->search_label();
+		$value = plugin_monitor_query_value( 's' );
+		plugin_monitor_view( 'search-box', compact( 'label', 'value', 'keep' ) );
 	}
 
 	/**
@@ -88,7 +119,7 @@ abstract class Plugin_Monitor_Table extends WP_List_Table {
 		if ( 'top' !== $which ) {
 			return;
 		}
-		echo '<div class="alignleft actions">';
+		echo '<div class="plugin-monitor-filters">';
 		$this->filters();
 		submit_button( __( 'Filter', 'plugin-monitor' ), '', '', false );
 		echo '</div>';

@@ -1,7 +1,8 @@
 <?php
 /**
- * Plugin Monitor in the left menu: the totals, what needs attention and
- * what happened last.
+ * Plugin Monitor in the left menu: our plugins as cards, with a search. A
+ * card leads to the plugin's own page: the sites it is on, the version each
+ * runs and whether it needs an update, sorted as one chooses, 50 a page.
  *
  * @package Plugin_Monitor
  */
@@ -12,9 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Plugin_Monitor_Overview_Page {
 
-	const SLUG   = 'plugin-monitor';
-	const SITES  = 5;
-	const EVENTS = 10;
+	const SLUG = 'plugin-monitor';
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 9 );
@@ -36,7 +35,9 @@ class Plugin_Monitor_Overview_Page {
 		if ( false !== strpos( (string) $hook, self::SLUG ) ) {
 			plugin_monitor_enqueue_style( 'admin' );
 			plugin_monitor_enqueue_style( 'lists' );
-			plugin_monitor_enqueue_script( 'confirm' );
+			plugin_monitor_enqueue_style( 'cards' );
+			plugin_monitor_enqueue_style( 'details', array( 'modal' ) );
+			plugin_monitor_enqueue_script( 'details', array( 'modal' ) );
 		}
 	}
 
@@ -44,41 +45,30 @@ class Plugin_Monitor_Overview_Page {
 		if ( ! current_user_can( Plugin_Monitor_Roles::ACCESS ) ) {
 			return;
 		}
-		plugin_monitor_view(
-			'overview-page',
-			array(
-				'totals'    => self::totals(),
-				'attention' => array(
-					'outdated' => self::sites( 'outdated' ),
-					'silent'   => self::sites( 'silent' ),
-				),
-				'events'    => Plugin_Monitor_Event_Query::items( array( 'number' => self::EVENTS ) ),
-			)
-		);
+		$id = (int) plugin_monitor_query_value( 'plugin' );
+		$id ? self::plugin( $id ) : self::plugins();
+	}
+
+	private static function plugins() {
+		$search = plugin_monitor_query_value( 's' );
+		plugin_monitor_view( 'overview-page', array( 'plugins' => Plugin_Monitor_Plugins::cards( $search ), 'search' => $search ) );
 	}
 
 	/**
-	 * @param string $state State.
-	 * @return object[]
+	 * @param int $id Plugin.
 	 */
-	private static function sites( $state ) {
-		return Plugin_Monitor_Site_Query::items( array( 'state' => $state, 'number' => self::SITES ) );
-	}
-
-	/**
-	 * @return array[] state, label, number.
-	 */
-	private static function totals() {
-		$labels = array( '' => __( 'Sites', 'plugin-monitor' ) ) + Plugin_Monitor_Labels::site_states();
-		unset( $labels['new'], $labels['ignored'] );
-		$out = array();
-		foreach ( $labels as $state => $label ) {
-			$out[] = array(
-				'state'  => $state,
-				'label'  => $label,
-				'number' => Plugin_Monitor_Site_Query::count( array( 'state' => $state ) ),
-			);
+	private static function plugin( $id ) {
+		$plugin = Plugin_Monitor_Plugins::get( $id );
+		if ( ! $plugin ) {
+			wp_die( esc_html__( 'There is no such plugin.', 'plugin-monitor' ), '', array( 'response' => 404, 'back_link' => true ) );
 		}
-		return $out;
+		$installations = Plugin_Monitor_Site_Query::installations( $id, true );
+		Plugin_Monitor_Plugins::release( $plugin, wp_list_filter( $installations, array( 'status' => 'deleted' ), 'NOT' ) );
+		$chosen        = Plugin_Monitor_Site_Order::chosen();
+		$installations = Plugin_Monitor_Site_Order::sort( $installations, $plugin->latest, $chosen );
+		require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-site-pages.php';
+		$pages         = new Plugin_Monitor_Site_Pages( count( $installations ) );
+		$installations = $pages->slice( $installations );
+		plugin_monitor_view( 'plugin-page', compact( 'plugin', 'installations', 'chosen', 'pages' ) );
 	}
 }

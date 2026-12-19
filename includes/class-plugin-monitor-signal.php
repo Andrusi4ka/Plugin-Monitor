@@ -23,27 +23,18 @@ class Plugin_Monitor_Signal {
 	 *                        plugins (by slug), events.
 	 */
 	public static function parse( $body, $token ) {
-		if ( ! is_array( $body ) || ! isset( $body['protocol'] ) || self::PROTOCOL !== $body['protocol'] ) {
-			return self::error( 'protocol' );
-		}
-		if ( ! preg_match( '/\A[a-f0-9]{64}\z/', $token ) ) {
-			return self::error( 'token' );
+		$fault = self::fault( $body, $token );
+		if ( '' !== $fault ) {
+			return self::error( $fault );
 		}
 		$body   += array( 'site' => null, 'plugins' => null, 'events' => null, 'sent_at' => 1 );
-		$site_id = self::text( $body, 'site_id', 36 );
-		if ( ! wp_is_uuid( $site_id ) ) {
-			return self::error( 'site_id' );
-		}
-		$site = self::site( $body['site'] );
-		if ( ! $site ) {
-			return self::error( 'site' );
-		}
+		$site    = self::site( $body['site'] );
 		$plugins = Plugin_Monitor_Signal_Items::plugins( $body['plugins'] );
-		if ( ! $plugins ) {
-			return self::error( 'plugins' );
+		if ( ! $site || ! $plugins ) {
+			return self::error( $site ? 'plugins' : 'site' );
 		}
 		return array(
-			'site_id'      => $site_id,
+			'site_id'      => self::text( $body, 'site_id', 36 ),
 			'token'        => $token,
 			'sent_at'      => is_int( $body['sent_at'] ) ? max( 1, $body['sent_at'] ) : 1,
 			'previous_url' => self::url( self::text( $body, 'previous_url', 255 ) ),
@@ -51,6 +42,23 @@ class Plugin_Monitor_Signal {
 			'plugins'      => $plugins,
 			'events'       => Plugin_Monitor_Signal_Items::events( $body['events'], $plugins ),
 		);
+	}
+
+	/**
+	 * What is wrong with the frame of a signal.
+	 *
+	 * @param mixed  $body  The decoded JSON.
+	 * @param string $token The site's token.
+	 * @return string The field at fault; '' when none.
+	 */
+	private static function fault( $body, $token ) {
+		if ( ! is_array( $body ) || ! isset( $body['protocol'] ) || self::PROTOCOL !== $body['protocol'] ) {
+			return 'protocol';
+		}
+		if ( ! preg_match( '/\A[a-f0-9]{64}\z/', $token ) ) {
+			return 'token';
+		}
+		return wp_is_uuid( self::text( $body, 'site_id', 36 ) ) ? '' : 'site_id';
 	}
 
 	/**
