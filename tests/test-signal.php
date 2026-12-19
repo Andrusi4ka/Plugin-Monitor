@@ -103,6 +103,17 @@ class Test_Plugin_Monitor_Signal extends Plugin_Monitor_TestCase {
 		$this->assertSame( array( 'New words.', 'Relevant AS', '1.3.0' ), array( $plugin->description, $plugin->author, $plugin->info_version ), 'not from an older version, nor from a beacon that sends none; no tags' );
 	}
 
+	public function test_a_newer_version_may_have_a_new_name() {
+		$named = function ( $version, $name ) {
+			return array( 'site_id' => wp_generate_uuid4(), 'plugins' => array( array( 'version' => $version, 'name' => $name, 'author' => 'Relevant AS' ) ) );
+		};
+		$this->send( $this->signal( $named( '1.2.0', 'WP Swiper' ) ) );
+		$this->send( $this->signal( $named( '1.3.0', 'Relevant Slider' ) ) );
+		$this->send( $this->signal( $named( '1.2.0', 'WP Swiper' ) ) );
+		$this->send( $this->signal( $named( '1.3.0', '' ) ) );
+		$this->assertSame( array( 'Relevant Slider' ), wp_list_pluck( $this->rows( 'plugins' ), 'name' ), 'not back to the one of an older version, nor to none' );
+	}
+
 	public function test_the_readme_comes_checked() {
 		$changes = array(
 			array( 'version' => '1.3.0', 'notes' => array_merge( array( 'Faster <script>x</script>', array( 'no' ), str_repeat( 'a', 400 ) ), array_fill( 0, 10, 'More.' ) ) ),

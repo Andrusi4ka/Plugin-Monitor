@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,9 @@ activated, updated, deactivated or deleted.
 It only shows: nothing on the sites can be started or changed from here.
 
 == Changelog ==
+
+= 0.6.1 =
+* A plugin that gets a new name in a release has it here too, once a site runs that release. Its sites and events stay with it.
 
 = 0.6.0 =
 * Download report on the Overview: an Excel file that lists every site with your plugins on it, their versions and whether they are active. For a check when the centre moves or changes.

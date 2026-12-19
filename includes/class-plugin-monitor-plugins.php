@@ -17,7 +17,7 @@ class Plugin_Monitor_Plugins {
 	 * The id of a plugin, added if it is not known yet.
 	 *
 	 * @param string $slug Slug.
-	 * @param string $name Name as the site gives it; the first one is kept.
+	 * @param string $name Name as the site gives it; a newer version may change it (describe()).
 	 * @return int 0 when the database refused it.
 	 */
 	public static function id( $slug, $name ) {
@@ -123,6 +123,10 @@ class Plugin_Monitor_Plugins {
 		$row = self::get( $id );
 		if ( ! $row || version_compare( $plugin['version'], $row->info_version, '<' ) ) {
 			return;
+		}
+		// Renamed by a release; its slug stays. Without a name the signal has the slug there.
+		if ( $plugin['name'] !== $row->slug ) {
+			$now['name'] = $plugin['name'];
 		}
 		$now['changelog']    = wp_json_encode( $now['changelog'] );
 		$now['screenshots']  = wp_json_encode( $now['screenshots'] );
