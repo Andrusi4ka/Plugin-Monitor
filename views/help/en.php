@@ -55,7 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<tbody>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">Overview</span></td>
-					<td>Our plugins as cards, with a search by name. A card tells on how many sites the plugin is and how many need an update. A click on the name opens a window with the tabs <em>Description</em>, <em>Screenshots</em> (when its README has any) and <em>Changelog</em>; its button <span class="plugin-monitor-help__ui">Download from GitHub</span> gives the zip of the latest release at once, ready to upload to a site. A click on "On N sites" opens the plugin's page. <span class="plugin-monitor-help__ui">Download report</span> gives an Excel file with every site and our plugins on it: the version and whether the plugin is active.</td>
+					<td>Our plugins as cards, with a search by name. A plugin appears here by itself: from GitHub after its first release, before any site has it (then "On 0 sites"), or from a site's report. A card tells on how many sites the plugin is and how many need an update. A click on the name opens a window with the tabs <em>Description</em>, <em>Screenshots</em> (when its README has any) and <em>Changelog</em>; its button <span class="plugin-monitor-help__ui">Download from GitHub</span> gives the zip of the latest release at once, ready to upload to a site. A click on "On N sites" opens the plugin's page. <span class="plugin-monitor-help__ui">Download report</span> gives an Excel file with every site and our plugins on it: the version and whether the plugin is active.</td>
 				</tr>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">A plugin's page</span></td>
@@ -84,6 +84,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="plugin-monitor-help__note">
 			<p><strong>The centre only shows.</strong> Nothing can be started or changed on the sites from it. It asks nothing of the sites: it waits for their reports and shows them. Fresh data comes once a day and whenever something is done with a plugin.</p>
 			<p>The latest version of each plugin the centre reads on GitHub once an hour, from <code>update.json</code> of its latest release. If GitHub does not answer, the highest version the sites report counts.</p>
+			<p>It then also looks for new plugins among the public repositories of our account: a repository whose latest release has an <code>update.json</code> is a plugin. The description, changelog and screenshots of a new release the centre reads on GitHub too, by the tag <code>vX.Y.Z</code>.</p>
 		</div>
 		<p>Plugin Monitor itself updates like any plugin, from its releases on GitHub. After an update a "What's new" window shows once.</p>
 	</section>
@@ -184,11 +185,15 @@ Relevant_Beacon_Loader::uninstall( 'slug' );</pre>
 				</tr>
 				<tr>
 					<td>No Screenshots tab, or an empty Changelog</td>
-					<td>They come with beacon 1.2.0 and later. Screenshots come from the release's <code>README.md</code> on GitHub; a private repository does not give them.</td>
+					<td>They come from the latest release on GitHub, or from a site with beacon 1.2.0 or later. Has the release a <code>README.md</code> with pictures and a <code>readme.txt</code> with a Changelog section? A private repository does not give them.</td>
 				</tr>
 				<tr>
 					<td>A letter instead of the plugin's icon</td>
-					<td>The release on GitHub has no <code>docs/icon.svg</code>, the repository is private, or no site runs the release with the icon yet.</td>
+					<td>The release on GitHub has no <code>docs/icon.svg</code>, or the repository is private.</td>
+				</tr>
+				<tr>
+					<td>A plugin is on GitHub but not on the Overview</td>
+					<td>Is the release more than an hour old? Is the repository public? Has the latest release an <code>update.json</code>? Is the zip it names <code>slug.zip</code>, without the version? If it has the version, add a field <code>slug</code> to <code>update.json</code>.</td>
 				</tr>
 			</tbody>
 		</table>

@@ -36,7 +36,7 @@ The beacon checks it with the public key built into the plugin, and refuses an a
 ```
 
 - `sent_at` is in milliseconds, `at` in seconds. The state is always made anew when sending, also when trying again.
-- Plugin `status`: `active`, `inactive`, `deleted`. `access`: users per role who really have the plugin's capability, never names. `available` (beacon 1.2.0 on): the newer version WordPress on the site offers to update to, `""` when none; the centre keeps it only when it is above `version`. `description`, `author` (beacon 1.2.0 on): from the plugin's main file, as on Plugins. `repository`: `owner/name` on GitHub. `requires`, `requires_php`, `tested`, `changelog`: from its `readme.txt`, the changelog with the latest 3 versions of at most 8 notes each. `screenshots`: the pictures of its `README.md`, at most 6, a path within the plugin and the picture's alt text; the centre takes only image files (png, jpg, gif, webp) and shows them from `https://raw.githubusercontent.com/{repository}/v{version}/{path}`, so only for a public repository. The plugin's icon is not sent: the centre looks for `docs/icon.svg` in the same place. The centre keeps all these of the site with the newest version.
+- Plugin `status`: `active`, `inactive`, `deleted`. `access`: users per role who really have the plugin's capability, never names. `available` (beacon 1.2.0 on): the newer version WordPress on the site offers to update to, `""` when none; the centre keeps it only when it is above `version`. `description`, `author` (beacon 1.2.0 on): from the plugin's main file, as on Plugins. `repository`: `owner/name` on GitHub. `requires`, `requires_php`, `tested`, `changelog`: from its `readme.txt`, the changelog with the latest 3 versions of at most 8 notes each. `screenshots`: the pictures of its `README.md`, at most 6, a path within the plugin and the picture's alt text; the centre takes only image files (png, jpg, gif, webp) and shows them from `https://raw.githubusercontent.com/{repository}/v{version}/{path}`, so only for a public repository. The plugin's icon is not sent: the centre looks for `docs/icon.svg` in the same place. The centre keeps all these of the site with the newest version, or of the latest release on GitHub when that is newer.
 - Event `type`: `installed`, `activated`, `deactivated`, `updated`, `deleted`; `source`: `user`, `auto`, `center`, `unknown`. `role`: that of the user, with the source `user`. Never a name: `user`, which beacon 1.0.0 sends, is dropped.
 - An event keeps its `id` until the centre has answered 200; the same `id` is stored once.
 - At most 30 plugins, 100 events, 64 KB.
@@ -55,7 +55,7 @@ The centre adds by itself `found` (a plugin first seen on a site without an `ins
 
 ## What the centre asks of a site
 
-Since Plugin Monitor 0.4.0 the centre asks nothing of a site: it only shows what the sites report (and, since 0.6.3, the version of each plugin's latest release, which it reads on GitHub). The beacons still know this request (centres up to 0.3.0 sent it), so it is described here.
+Since Plugin Monitor 0.4.0 the centre asks nothing of a site: it only shows what the sites report (and, since 0.6.3, what it reads on GitHub: our plugins and their latest releases). The beacons still know this request (centres up to 0.3.0 sent it), so it is described here.
 
 `POST {site}/?rest_route=/relevant-beacon/v1/ask`
 

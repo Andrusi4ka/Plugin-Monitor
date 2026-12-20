@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	);
 	?>
 	<?php if ( ! $plugins ) : ?>
-		<p><?php '' === $search ? esc_html_e( 'No plugins yet. One appears here once a site reports it.', 'plugin-monitor' ) : esc_html_e( 'Nothing found.', 'plugin-monitor' ); ?></p>
+		<p><?php '' === $search ? esc_html_e( 'No plugins yet. They come from GitHub within about an hour, and from the reports of the sites.', 'plugin-monitor' ) : esc_html_e( 'Nothing found.', 'plugin-monitor' ); ?></p>
 	<?php endif; ?>
 	<div class="plugin-monitor-cards">
 		<?php foreach ( $plugins as $plugin ) : ?>

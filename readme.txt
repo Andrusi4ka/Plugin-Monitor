@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.3
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,11 @@ activated, updated, deactivated or deleted.
 It only shows: nothing on the sites can be started or changed from here.
 
 == Changelog ==
+
+= 0.7.0 =
+* Your plugins come from GitHub by themselves, before any site has them: once an hour the centre looks through the account's public repositories, and one whose latest release has an update.json is a plugin. Its card says "On 0 sites" until a site reports it.
+* The description, requirements, changelog, screenshots and icon of a plugin follow its latest release on GitHub, also when no site runs that release yet.
+* Help: where the plugins come from, and what to check when one is on GitHub but not on the Overview.
 
 = 0.6.3 =
 * The latest version of a plugin also comes from GitHub: once an hour the centre reads a small public file (update.json) of its latest release. A release is known here within about an hour, before any site reports it, also for a plugin that is on no site. Without an answer from GitHub the sites' reports count, as before.

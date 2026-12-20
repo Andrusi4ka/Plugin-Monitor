@@ -29,7 +29,7 @@ class Test_Plugin_Monitor_Releases extends Plugin_Monitor_TestCase {
 
 	public function test_a_release_counts_before_any_site_knows_it() {
 		$card = $this->run_with( 200, '{"version":"1.10.0"}' );
-		$this->assertSame( array( 'https://github.com/Andrusi4ka/success-screens/releases/latest/download/update.json' ), $this->asked );
+		$this->assertSame( 'https://github.com/Andrusi4ka/success-screens/releases/latest/download/update.json', $this->asked[0] );
 		$this->assertSame( array( '1.10.0', 1 ), array( $card->latest, $card->outdated ) );
 	}
 
@@ -54,7 +54,7 @@ class Test_Plugin_Monitor_Releases extends Plugin_Monitor_TestCase {
 	public function test_only_our_own_repositories_are_read_and_offered() {
 		foreach ( array( 'evil/success-screens', 'Andrusi4ka-evil/x', '../x', '' ) as $repository ) {
 			$card = $this->run_with( 200, '{"version":"9.0.0"}', $repository );
-			$this->assertSame( array(), $this->asked, $repository );
+			$this->assertSame( array( 'https://api.github.com/users/Andrusi4ka/repos?per_page=100&sort=pushed' ), $this->asked, $repository );
 			$this->assertSame( '1.2.0', $card->latest );
 			ob_start();
 			plugin_monitor_view( 'plugin-details', array( 'plugin' => $card, 'id' => 'x' ) );

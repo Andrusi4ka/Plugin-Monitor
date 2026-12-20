@@ -2,8 +2,8 @@
 /**
  * A plugin's details, in a window its name opens (assets/js/details.js),
  * in tabs: what it says of itself and what it needs; the pictures of its
- * README (the browser loads them from GitHub); its latest changes. Sites
- * with beacon 1.2.0 or later tell most of it.
+ * README (the browser loads them from GitHub); its latest changes. Its
+ * latest release tells it, or a site with beacon 1.2.0 or later.
  *
  * @package Plugin_Monitor
  *
@@ -90,7 +90,7 @@ $panel     = function ( $tab ) use ( $id ) {
 			<?php endif; ?>
 			<div <?php $panel( 'changes' ); ?>>
 				<?php if ( ! $changelog ) : ?>
-					<p class="plugin-monitor-muted"><?php esc_html_e( 'No site has told it yet: it comes with beacon 1.2.0.', 'plugin-monitor' ); ?></p>
+					<p class="plugin-monitor-muted"><?php esc_html_e( 'Not known: neither its latest release nor a site has told it.', 'plugin-monitor' ); ?></p>
 				<?php endif; ?>
 				<?php foreach ( $changelog as $change ) : ?>
 					<h4><?php echo esc_html( $change['version'] ); ?></h4>

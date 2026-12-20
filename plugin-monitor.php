@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Plugin Monitor
  * Description:       Shows on which sites your own plugins are installed, their versions, and who updated what and when. The sites report by themselves.
- * Version:           0.6.3
+ * Version:           0.7.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLUGIN_MONITOR_VERSION', '0.6.3' );
+define( 'PLUGIN_MONITOR_VERSION', '0.7.0' );
 define( 'PLUGIN_MONITOR_FILE', __FILE__ );
 define( 'PLUGIN_MONITOR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLUGIN_MONITOR_URL', plugin_dir_url( __FILE__ ) );
@@ -47,6 +47,8 @@ require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-rest.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-schedule.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-cleanup.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-releases.php';
+require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-release-info.php';
+require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-catalog.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-overview-page.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-site-query.php';
 require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-site-order.php';

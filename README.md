@@ -9,9 +9,13 @@ Shows on which sites your own WordPress plugins are installed, which versions th
 - **Report**: every site with your plugins on it, their versions and whether they are active, as an Excel file to download. Useful before the centre moves or changes.
 - **Events**: what was installed, activated, updated, deactivated or deleted, when, and by which role.
 
-It only shows. Nothing on the sites can be started or changed from here, and the centre asks no site: it waits for the sites to report. From GitHub it only reads the version of each plugin's latest release.
+It only shows. Nothing on the sites can be started or changed from here, and the centre asks no site: it waits for the sites to report. From GitHub it only reads which plugins there are and what their latest releases say of them.
 
-The latest version is the highest one of the plugin's latest release on GitHub, of those the sites run and of those WordPress on a site offers to update to (sites with beacon 1.2.0 or later tell that). Once an hour the centre reads the release's `update.json`, a plain public file, not GitHub's API; nothing about the centre or the sites goes with the request. Only repositories of the centre's own GitHub account count: anyone can send a signal, so a repository named in one is not trusted by itself.
+The latest version is the highest one of the plugin's latest release on GitHub, of those the sites run and of those WordPress on a site offers to update to (sites with beacon 1.2.0 or later tell that). Once an hour the centre reads the release's `update.json`, a plain public file, not GitHub's API; nothing about the centre or the sites goes with the request.
+
+The plugins themselves come from GitHub too, before any site has them: once an hour the centre asks GitHub's API, in one request, for the account's public repositories. One whose latest release has an `update.json` is a plugin. Its slug is the field `slug` of that file, else the name of the zip in `download_url` (so `wp-steps.zip`, without the version). What a new release says of its plugin (description, requirements, changelog, screenshots) is read from the repository at the tag `vX.Y.Z`.
+
+Only repositories of the centre's own GitHub account count: anyone can send a signal, so a repository named in one is not trusted by itself.
 
 ## How it works
 

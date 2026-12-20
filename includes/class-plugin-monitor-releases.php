@@ -2,7 +2,8 @@
 /**
  * Each plugin's newest release on GitHub: once an hour the centre reads the
  * update.json of its latest release, the file the sites read for their
- * updates. A plain file, not GitHub's API, which allows few requests.
+ * updates. A plain file, not GitHub's API, which allows few requests (only
+ * Plugin_Monitor_Catalog asks that, once a run).
  * Nothing about the centre or the sites goes with the request.
  *
  * @package Plugin_Monitor
@@ -32,9 +33,30 @@ class Plugin_Monitor_Releases {
 			if ( is_wp_error( $response ) ) {
 				return; // GitHub cannot be reached: the next run tries again.
 			}
-			$version = self::version( $response );
-			if ( null !== $version && $version !== $plugin->released ) {
-				Plugin_Monitor_Plugins::update( $plugin->id, array( 'released' => $version ) );
+			$release = self::parse( $response );
+			if ( null !== $release ) {
+				self::take( $plugin, $release );
+			}
+		}
+		Plugin_Monitor_Catalog::run();
+	}
+
+	/**
+	 * Keep a plugin's latest release, and what it says of the plugin when it
+	 * is newer than what is known: a site with the same version tells the same.
+	 *
+	 * @param object $plugin  Row.
+	 * @param array  $release parse().
+	 */
+	public static function take( $plugin, $release ) {
+		$version = $release ? $release['version'] : '';
+		if ( $version !== $plugin->released ) {
+			Plugin_Monitor_Plugins::update( $plugin->id, array( 'released' => $version ) );
+		}
+		if ( version_compare( $version, $plugin->info_version, '>' ) ) {
+			$info = Plugin_Monitor_Release_Info::read( $plugin, $release );
+			if ( $info ) {
+				Plugin_Monitor_Plugins::describe( (int) $plugin->id, $info );
 			}
 		}
 	}
@@ -58,15 +80,16 @@ class Plugin_Monitor_Releases {
 	}
 
 	/**
-	 * @param string $url Address.
+	 * @param string $url  Address.
+	 * @param int    $size Most bytes read.
 	 * @return array|WP_Error
 	 */
-	private static function get( $url ) {
+	public static function get( $url, $size = self::MAX_SIZE ) {
 		return wp_safe_remote_get(
 			$url,
 			array(
 				'timeout'             => self::TIMEOUT,
-				'limit_response_size' => self::MAX_SIZE,
+				'limit_response_size' => $size,
 				'user-agent'          => 'Plugin-Monitor', // WordPress's own names the centre's address.
 			)
 		);
@@ -74,15 +97,15 @@ class Plugin_Monitor_Releases {
 
 	/**
 	 * @param array $response Answer.
-	 * @return string|null '' when there is no such release, null when the answer tells nothing.
+	 * @return array|null The release's update.json, with a version; empty when there is no such release, null when the answer tells nothing.
 	 */
-	private static function version( $response ) {
+	public static function parse( $response ) {
 		$status = (int) wp_remote_retrieve_response_code( $response );
 		if ( 404 === $status ) {
-			return '';
+			return array();
 		}
 		$data    = 200 === $status ? json_decode( wp_remote_retrieve_body( $response ), true ) : null;
 		$version = isset( $data['version'] ) && is_string( $data['version'] ) ? $data['version'] : '';
-		return preg_match( '/\A\d[0-9A-Za-z.+-]{0,49}\z/', $version ) ? $version : null;
+		return preg_match( '/\A\d[0-9A-Za-z.+-]{0,49}\z/', $version ) ? $data : null;
 	}
 }
