@@ -185,7 +185,7 @@ class Test_Plugin_Monitor_Pages extends Plugin_Monitor_TestCase {
 		$this->log_in();
 		$page = $this->page( 'Plugin_Monitor_Overview_Page' );
 		$this->assertSame( 1, substr_count( $page, 'class="plugin-monitor-pcard"' ) );
-		foreach ( array( 'Success Screens', 'On 2 sites', '1 site needs an update', 'plugin=' . $this->plugin(), 'data-plugin-monitor-icon="https://raw.githubusercontent.com/Andrusi4ka/success-screens/v1.3.0/docs/icon.svg"', 'Ready-made success screens.', 'By Relevant AS', 'aria-controls="plugin-monitor-details-', 'https://github.com/Andrusi4ka/success-screens/releases', '<li>Faster.</li>', 'src="https://raw.githubusercontent.com/Andrusi4ka/success-screens/v1.3.0/docs/screenshot.png"', '<figcaption>The editor</figcaption>', 'role="tab"', '>Screenshots</button>' ) as $text ) {
+		foreach ( array( 'Success Screens', 'On 2 sites', '1 site needs an update', 'plugin=' . $this->plugin(), 'data-plugin-monitor-icon="https://raw.githubusercontent.com/Andrusi4ka/success-screens/v1.3.0/docs/icon.svg"', 'Ready-made success screens.', 'By Relevant AS', 'aria-controls="plugin-monitor-details-', 'href="https://github.com/Andrusi4ka/success-screens"', 'https://github.com/Andrusi4ka/success-screens/releases/latest/download/success-screens.zip', '<li>Faster.</li>', 'src="https://raw.githubusercontent.com/Andrusi4ka/success-screens/v1.3.0/docs/screenshot.png"', '<figcaption>The editor</figcaption>', 'role="tab"', '>Screenshots</button>' ) as $text ) {
 			$this->assertStringContainsString( $text, $page );
 		}
 		$this->assertStringNotContainsString( 'a.no', $page );

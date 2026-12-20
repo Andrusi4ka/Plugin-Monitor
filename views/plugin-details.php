@@ -32,6 +32,7 @@ $tabs      = array_filter(
 		'changes' => __( 'Changelog', 'plugin-monitor' ),
 	)
 );
+$zip       = Plugin_Monitor_Releases::file_url( $plugin, $plugin->slug . '.zip' ); // What the sites update from (docs/protocol.md).
 $sites     = plugin_monitor_admin_url( Plugin_Monitor_Overview_Page::SLUG, array( 'plugin' => (int) $plugin->id ) );
 $panel     = function ( $tab ) use ( $id ) {
 	printf( 'role="tabpanel" id="%1$s" aria-labelledby="%1$s-tab"%2$s', esc_attr( "$id-$tab" ), 'about' === $tab ? '' : ' hidden' );
@@ -103,7 +104,10 @@ $panel     = function ( $tab ) use ( $id ) {
 		</div>
 		<div class="plugin-monitor-modal__foot">
 			<?php if ( '' !== $plugin->repository ) : ?>
-				<a class="button" href="<?php echo esc_url( 'https://github.com/' . $plugin->repository . '/releases' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Releases on GitHub', 'plugin-monitor' ); ?></a>
+				<a class="button" href="<?php echo esc_url( 'https://github.com/' . $plugin->repository ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Repository on GitHub', 'plugin-monitor' ); ?></a>
+			<?php endif; ?>
+			<?php if ( '' !== $zip ) : ?>
+				<a class="button" href="<?php echo esc_url( $zip ); ?>" rel="noopener noreferrer"><?php esc_html_e( 'Download from GitHub', 'plugin-monitor' ); ?></a>
 			<?php endif; ?>
 			<a class="button button-primary" href="<?php echo esc_url( $sites ); ?>"><?php esc_html_e( 'Show its sites', 'plugin-monitor' ); ?></a>
 		</div>

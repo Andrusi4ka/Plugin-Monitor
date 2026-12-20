@@ -17,7 +17,7 @@ class Plugin_Monitor_Cleanup {
 	const ROUNDS = 20;
 
 	public static function init() {
-		Plugin_Monitor_Schedule::daily( self::HOOK, array( __CLASS__, 'run' ), HOUR_IN_SECONDS );
+		Plugin_Monitor_Schedule::add( self::HOOK, array( __CLASS__, 'run' ), HOUR_IN_SECONDS, 'daily' );
 	}
 
 	public static function run() {

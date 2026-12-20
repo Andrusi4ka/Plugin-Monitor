@@ -105,7 +105,8 @@ return array(
 		'Screenshots' => 'Скріншоти',
 		'Description' => 'Опис',
 		'No site has told it yet: it comes with beacon 1.2.0.' => 'Жоден сайт ще не повідомив її: вона приходить з маячком 1.2.0.',
-		'Releases on GitHub' => 'Релізи на GitHub',
+		'Repository on GitHub' => 'Репозиторій на GitHub',
+		'Download from GitHub' => 'Завантажити з GitHub',
 		'Show its sites' => 'Показати сайти з ним',
 		"%s site needs an update\0%s sites need an update" => "%s сайт потребує оновлення\0%s сайти потребують оновлення\0%s сайтів потребують оновлення",
 

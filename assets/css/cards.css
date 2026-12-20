@@ -123,11 +123,6 @@
 	object-fit: contain;
 }
 
-.plugin-monitor-pcard--off .plugin-monitor-icon {
-	filter: grayscale(1);
-	opacity: 0.5;
-}
-
 @media screen and (max-width: 600px) {
 	.plugin-monitor-cards {
 		grid-template-columns: 1fr;

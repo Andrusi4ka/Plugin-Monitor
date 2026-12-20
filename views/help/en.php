@@ -55,7 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<tbody>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">Overview</span></td>
-					<td>Our plugins as cards, with a search by name. A card tells on how many sites the plugin is and how many need an update. A click on the name opens a window with the tabs <em>Description</em>, <em>Screenshots</em> (when its README has any) and <em>Changelog</em>. A click on "On N sites" opens the plugin's page. <span class="plugin-monitor-help__ui">Download report</span> gives an Excel file with every site and our plugins on it: the version and whether the plugin is active.</td>
+					<td>Our plugins as cards, with a search by name. A card tells on how many sites the plugin is and how many need an update. A click on the name opens a window with the tabs <em>Description</em>, <em>Screenshots</em> (when its README has any) and <em>Changelog</em>; its button <span class="plugin-monitor-help__ui">Download from GitHub</span> gives the zip of the latest release at once, ready to upload to a site. A click on "On N sites" opens the plugin's page. <span class="plugin-monitor-help__ui">Download report</span> gives an Excel file with every site and our plugins on it: the version and whether the plugin is active.</td>
 				</tr>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">A plugin's page</span></td>
@@ -82,7 +82,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</tbody>
 		</table>
 		<div class="plugin-monitor-help__note">
-			<p><strong>The centre only shows.</strong> Nothing can be started or changed on the sites from it. It asks nothing of anyone: it waits for reports and shows them. Fresh data comes once a day and whenever something is done with a plugin.</p>
+			<p><strong>The centre only shows.</strong> Nothing can be started or changed on the sites from it. It asks nothing of the sites: it waits for their reports and shows them. Fresh data comes once a day and whenever something is done with a plugin.</p>
+			<p>The latest version of each plugin the centre reads on GitHub once an hour, from <code>update.json</code> of its latest release. If GitHub does not answer, the highest version the sites report counts.</p>
 		</div>
 		<p>Plugin Monitor itself updates like any plugin, from its releases on GitHub. After an update a "What's new" window shows once.</p>
 	</section>

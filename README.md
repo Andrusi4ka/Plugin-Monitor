@@ -9,9 +9,9 @@ Shows on which sites your own WordPress plugins are installed, which versions th
 - **Report**: every site with your plugins on it, their versions and whether they are active, as an Excel file to download. Useful before the centre moves or changes.
 - **Events**: what was installed, activated, updated, deactivated or deleted, when, and by which role.
 
-It only shows. Nothing on the sites can be started or changed from here, and the centre asks no site and not GitHub: it waits for the sites to report.
+It only shows. Nothing on the sites can be started or changed from here, and the centre asks no site: it waits for the sites to report. From GitHub it only reads the version of each plugin's latest release.
 
-The latest version is the highest one that a site runs or that WordPress on a site offers to update to. Sites with beacon 1.2.0 or later tell the latter; until a site has it, a release is known here once a site runs it.
+The latest version is the highest one of the plugin's latest release on GitHub, of those the sites run and of those WordPress on a site offers to update to (sites with beacon 1.2.0 or later tell that). Once an hour the centre reads the release's `update.json`, a plain public file, not GitHub's API; nothing about the centre or the sites goes with the request. Only repositories of the centre's own GitHub account count: anyone can send a signal, so a repository named in one is not trusted by itself.
 
 ## How it works
 

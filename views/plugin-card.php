@@ -18,7 +18,7 @@ $details = 'plugin-monitor-details-' . (int) $plugin->id;
 /* translators: %s: number. */
 $reach = sprintf( _n( 'On %s site', 'On %s sites', $plugin->sites, 'plugin-monitor' ), number_format_i18n( $plugin->sites ) );
 ?>
-<div class="plugin-monitor-pcard<?php echo $plugin->sites ? '' : ' plugin-monitor-pcard--off'; ?>">
+<div class="plugin-monitor-pcard">
 	<div class="plugin-monitor-pcard__top">
 		<?php plugin_monitor_view( 'plugin-icon', compact( 'plugin' ) ); ?>
 		<div class="plugin-monitor-pcard__body">

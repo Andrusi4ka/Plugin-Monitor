@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Plugin_Monitor_Schema {
 
-	const VERSION = '8';
+	const VERSION = '9';
 
 	/**
 	 * Until version 4 the centre looked up each plugin's latest release on
@@ -63,8 +63,9 @@ class Plugin_Monitor_Schema {
 	}
 
 	/**
-	 * Until version 4 the centre knew each plugin's latest release: the
-	 * centre now only shows what the sites report, so that is gone.
+	 * Until version 4 the centre asked GitHub's API for each plugin's latest
+	 * release. Its columns are gone; "released" (Plugin_Monitor_Releases)
+	 * comes from a plain file.
 	 */
 	private static function drop_github() {
 		global $wpdb;
@@ -123,7 +124,8 @@ class Plugin_Monitor_Schema {
 	 * what it says of itself: description, author (its main file), repository,
 	 * requires, requires_php, tested and changelog (JSON; its readme.txt) and
 	 * screenshots (JSON; the pictures of its README.md), as the site with the
-	 * newest version (info_version) gave them.
+	 * newest version (info_version) gave them. released: the version of its
+	 * latest release on GitHub (Plugin_Monitor_Releases).
 	 */
 	private static function plugins() {
 		global $wpdb;
@@ -140,6 +142,7 @@ class Plugin_Monitor_Schema {
 			changelog text,
 			screenshots text,
 			info_version varchar(50) NOT NULL DEFAULT '',
+			released varchar(50) NOT NULL DEFAULT '',
 			first_seen datetime NOT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY slug (slug)

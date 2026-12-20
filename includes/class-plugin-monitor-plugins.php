@@ -60,15 +60,15 @@ class Plugin_Monitor_Plugins {
 	 * Add to a plugin on how many sites it is (sites), its newest version
 	 * (latest) and on how many sites an older one runs (outdated).
 	 *
-	 * The newest version is the highest one a site runs or is offered by
-	 * WordPress there. Only a site with beacon 1.2.0 or later tells the
-	 * latter: until then a release is known once a site runs it.
+	 * The newest version is the highest one of its latest release on GitHub
+	 * (Plugin_Monitor_Releases), of those the sites run and of those WordPress
+	 * offers there (beacon 1.2.0 or later).
 	 *
 	 * @param object   $plugin        Row.
 	 * @param object[] $installations Its own, from Plugin_Monitor_Site_Query::installations().
 	 */
 	public static function release( $plugin, $installations ) {
-		$latest = '';
+		$latest = $plugin->released;
 		foreach ( $installations as $installation ) {
 			foreach ( array( $installation->version, $installation->available_version ) as $version ) {
 				$latest = version_compare( $version, $latest, '>' ) ? $version : $latest;

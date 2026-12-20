@@ -55,7 +55,7 @@ The centre adds by itself `found` (a plugin first seen on a site without an `ins
 
 ## What the centre asks of a site
 
-Since Plugin Monitor 0.4.0 the centre asks nothing: it only shows what the sites report. The beacons still know this request (centres up to 0.3.0 sent it), so it is described here.
+Since Plugin Monitor 0.4.0 the centre asks nothing of a site: it only shows what the sites report (and, since 0.6.3, the version of each plugin's latest release, which it reads on GitHub). The beacons still know this request (centres up to 0.3.0 sent it), so it is described here.
 
 `POST {site}/?rest_route=/relevant-beacon/v1/ask`
 

@@ -22,6 +22,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 			array_map( 'delete_option', $names );
 		}
 		wp_clear_scheduled_hook( 'plugin_monitor_cleanup' );
+		wp_clear_scheduled_hook( 'plugin_monitor_releases' );
 		wp_clear_scheduled_hook( 'plugin_monitor_github' );
 	};
 
