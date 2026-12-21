@@ -1,0 +1,52 @@
+/* The page without logging in: the admin's look outside the admin, without
+   its bars and menu. */
+html {
+	background: #f0f0f1;
+}
+
+body.plugin-monitor-public {
+	min-height: 100vh;
+	margin: 0;
+	background: #f0f0f1;
+}
+
+/* The admin gives #wpbody-content width: 100% and a float: with the padding
+   it would be wider than the window. */
+.plugin-monitor-public__body {
+	float: none;
+	box-sizing: border-box;
+	width: auto;
+	padding: 10px 20px 40px;
+}
+
+.plugin-monitor-public__body .wrap {
+	margin-right: 0;
+}
+
+/* On a phone a plugin's sites do not fit: the table scrolls, not the page. */
+@media (max-width: 782px) {
+	.plugin-monitor-public__body .plugin-monitor-table {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+.plugin-monitor-public__login {
+	max-width: 360px;
+	margin: 12vh auto 0;
+	padding: 0 20px;
+}
+
+.plugin-monitor-public__login h1 {
+	text-align: center;
+}
+
+.plugin-monitor-public__login label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.plugin-monitor-public__login .notice {
+	margin: 0 0 12px;
+}

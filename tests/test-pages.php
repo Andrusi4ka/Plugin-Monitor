@@ -137,6 +137,23 @@ class Test_Plugin_Monitor_Pages extends Plugin_Monitor_TestCase {
 		$this->assertStringContainsString( 'tablenav-pages', $page );
 	}
 
+	public function test_the_cards_come_20_a_page_and_the_search_stays() {
+		for ( $n = 10; $n <= 34; $n++ ) {
+			Plugin_Monitor_Plugins::id( "plugin-$n", "Plugin $n" );
+		}
+		$this->log_in();
+		$first = $this->page( 'Plugin_Monitor_Overview_Page' );
+		$this->assertSame( Plugin_Monitor_Overview_Page::CARDS_PER_PAGE, substr_count( $first, 'class="plugin-monitor-pcard"' ) );
+		$this->assertStringContainsString( 'Plugin 10', $first, 'by name' );
+		$this->assertStringContainsString( 'tablenav-pages', $first );
+		$second = $this->page( 'Plugin_Monitor_Overview_Page', array( 'paged' => '2' ) );
+		$this->assertSame( 5, substr_count( $second, 'class="plugin-monitor-pcard"' ) );
+		$this->assertStringContainsString( 'Plugin 34', $second, 'the last' );
+		$found = $this->page( 'Plugin_Monitor_Overview_Page', array( 's' => 'Plugin 2' ) );
+		$this->assertSame( 10, substr_count( $found, 'class="plugin-monitor-pcard"' ), 'a search of 10 fits on one page' );
+		$this->assertSame( 0, Plugin_Monitor_Overview_Page::CARDS_PER_PAGE % 20, 'whole rows of 4 and of 5' );
+	}
+
 	public function test_a_heading_sorts_the_sites() {
 		$this->site( 'a.no', array( 'version' => '1.3.0' ) );
 		$this->site( 'b.no', array( 'version' => '1.10.0' ) );

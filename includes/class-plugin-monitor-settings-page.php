@@ -1,7 +1,11 @@
 <?php
 /**
- * Plugin Monitor → Settings: the user's language, roles, the history's
- * length and the centre's address for GitHub; and the help. Site managers only.
+ * Plugin Monitor → Settings, one tab each: the user's language, roles, the
+ * history's length, the page without logging in, the centre's address for
+ * GitHub, and the help. Site managers only.
+ *
+ * Each tab with a form saves only its own options (a group of its own):
+ * WordPress empties the options of a group that a form does not send.
  *
  * @package Plugin_Monitor
  */
@@ -12,8 +16,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Plugin_Monitor_Settings_Page {
 
-	const PAGE  = 'plugin-monitor-settings';
-	const GROUP = 'plugin_monitor_settings';
+	const PAGE = 'plugin-monitor-settings';
+
+	/** Tab => the view of its form; the others show without one. */
+	const FORMS = array(
+		'language' => 'settings-language',
+		'access'   => 'settings-roles',
+		'history'  => 'settings-history',
+		'public'   => 'settings-public',
+	);
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
@@ -37,9 +48,11 @@ class Plugin_Monitor_Settings_Page {
 			'sanitize_callback' => array( 'Plugin_Monitor_Language', 'sanitize' ),
 			'default'           => '',
 		);
-		register_setting( self::GROUP, Plugin_Monitor_Language::KEY, $language );
-		register_setting( self::GROUP, Plugin_Monitor_Roles::OPTION, $roles );
-		register_setting( self::GROUP, Plugin_Monitor_Settings::RETENTION, $retention );
+		register_setting( self::group( 'language' ), Plugin_Monitor_Language::KEY, $language );
+		register_setting( self::group( 'access' ), Plugin_Monitor_Roles::OPTION, $roles );
+		register_setting( self::group( 'history' ), Plugin_Monitor_Settings::RETENTION, $retention );
+		register_setting( self::group( 'public' ), Plugin_Monitor_Public::PATH, array( 'type' => 'string', 'sanitize_callback' => array( 'Plugin_Monitor_Public', 'sanitize_path' ), 'default' => '' ) );
+		register_setting( self::group( 'public' ), Plugin_Monitor_Public_Access::PASSWORD, array( 'sanitize_callback' => array( 'Plugin_Monitor_Public_Access', 'sanitize' ), 'default' => '' ) );
 	}
 
 	public static function menu() {
@@ -71,11 +84,42 @@ class Plugin_Monitor_Settings_Page {
 		plugin_monitor_view(
 			'settings-page',
 			array(
-				'tab'     => 'help' === plugin_monitor_query_value( 'tab' ) ? 'help' : 'settings',
+				'tab'     => self::tab(),
+				'tabs'    => self::tabs(),
 				'roles'   => wp_roles()->roles,
 				'allowed' => Plugin_Monitor_Roles::allowed(),
 			) + self::connection()
 		);
+	}
+
+	/**
+	 * @param string $tab A tab with a form.
+	 * @return string Its group of options.
+	 */
+	public static function group( $tab ) {
+		return 'plugin_monitor_' . $tab;
+	}
+
+	/**
+	 * @return string[] Tab => its name, in order.
+	 */
+	private static function tabs() {
+		return array(
+			'language'   => __( 'Language', 'plugin-monitor' ),
+			'access'     => __( 'Access', 'plugin-monitor' ),
+			'history'    => __( 'History', 'plugin-monitor' ),
+			'public'     => __( 'Page without logging in', 'plugin-monitor' ),
+			'connection' => __( 'Connection', 'plugin-monitor' ),
+			'help'       => __( 'Help', 'plugin-monitor' ),
+		);
+	}
+
+	/**
+	 * @return string The tab asked for; the first for any other.
+	 */
+	private static function tab() {
+		$tab = plugin_monitor_query_value( 'tab' );
+		return isset( self::tabs()[ $tab ] ) ? $tab : 'language';
 	}
 
 	/**

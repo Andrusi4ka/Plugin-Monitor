@@ -31,6 +31,13 @@ class Plugin_Monitor_Report {
 			wp_die( '', '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::ACTION );
+		self::send();
+	}
+
+	/**
+	 * The file itself, to one who may see it (checked by the caller).
+	 */
+	private static function send() {
 		require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-xlsx.php';
 		$file = Plugin_Monitor_Xlsx::make( self::rows() );
 		nocache_headers();

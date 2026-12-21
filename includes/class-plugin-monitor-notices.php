@@ -19,5 +19,9 @@ class Plugin_Monitor_Notices {
 		if ( get_settings_errors( 'general' ) ) {
 			wp_admin_notice( __( 'Saved.', 'plugin-monitor' ), array( 'type' => 'success', 'dismissible' => true ) );
 		}
+		// What the page without logging in refused (a short password).
+		foreach ( get_settings_errors( Plugin_Monitor_Public_Access::PASSWORD ) as $error ) {
+			wp_admin_notice( $error['message'], array( 'type' => 'error', 'dismissible' => true ) );
+		}
 	}
 }

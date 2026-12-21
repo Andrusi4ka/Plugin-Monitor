@@ -1,7 +1,8 @@
 <?php
 /**
- * The pages of a plugin's sites: 50 on each, with WordPress's own numbers
- * and arrows, as on Events. The search and the order stay from page to page.
+ * The pages of a list: a plugin's sites (50 on each) or the plugins' cards
+ * on the overview (20), with WordPress's own numbers and arrows, as on
+ * Events. The search and the order stay from page to page.
  * Loaded only on the page that shows them.
  *
  * @package Plugin_Monitor
@@ -17,20 +18,25 @@ class Plugin_Monitor_Site_Pages extends WP_List_Table {
 
 	const PER_PAGE = 50;
 
+	/** @var int How many on a page. */
+	private $per_page;
+
 	/**
-	 * @param int $total Sites found.
+	 * @param int $total    Found.
+	 * @param int $per_page How many on a page.
 	 */
-	public function __construct( $total ) {
+	public function __construct( $total, $per_page = self::PER_PAGE ) {
 		parent::__construct( array( 'plural' => 'plugin-monitor-sites', 'screen' => Plugin_Monitor_Overview_Page::SLUG ) );
-		$this->set_pagination_args( array( 'total_items' => $total, 'per_page' => self::PER_PAGE ) );
+		$this->per_page = max( 1, (int) $per_page );
+		$this->set_pagination_args( array( 'total_items' => $total, 'per_page' => $this->per_page ) );
 	}
 
 	/**
-	 * @param object[] $installations All found, in order.
+	 * @param object[] $items All found, in order.
 	 * @return object[] Those of the page asked for.
 	 */
-	public function slice( $installations ) {
-		return array_slice( $installations, ( $this->get_pagenum() - 1 ) * self::PER_PAGE, self::PER_PAGE );
+	public function slice( $items ) {
+		return array_slice( $items, ( $this->get_pagenum() - 1 ) * $this->per_page, $this->per_page );
 	}
 
 	/**
@@ -42,7 +48,7 @@ class Plugin_Monitor_Site_Pages extends WP_List_Table {
 	public function nav( $which ) {
 		$form = 'top' === $which;
 		if ( $form ) {
-			echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '">';
+			echo '<form method="get" action="' . esc_url( plugin_monitor_form_action() ) . '">';
 			foreach ( array( 'page', 'plugin', 's', 'orderby', 'order' ) as $name ) {
 				$value = plugin_monitor_query_value( $name );
 				if ( '' !== $value ) {

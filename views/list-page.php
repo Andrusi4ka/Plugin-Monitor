@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap plugin-monitor plugin-monitor--wide">
 	<h1><?php echo esc_html( $title ); ?></h1>
-	<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
+	<form method="get" action="<?php echo esc_url( plugin_monitor_form_action() ); ?>">
 		<input type="hidden" name="page" value="<?php echo esc_attr( $page ); ?>">
 		<?php $table->display(); ?>
 	</form>

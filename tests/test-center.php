@@ -93,7 +93,9 @@ class Test_Plugin_Monitor_Center extends Plugin_Monitor_TestCase {
 
 	public function test_the_settings_page_never_shows_the_secret_key() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$_GET = array( 'tab' => 'connection' );
 		$page = get_echo( array( 'Plugin_Monitor_Settings_Page', 'render' ) );
+		$_GET = array();
 		$this->assertStringContainsString( esc_attr( Plugin_Monitor_Keys::public_key() ), $page );
 		$pair = base64_decode( get_option( Plugin_Monitor_Keys::OPTION ) );
 		$this->assertStringNotContainsString( get_option( Plugin_Monitor_Keys::OPTION ), $page );

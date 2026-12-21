@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,11 @@ activated, updated, deactivated or deleted.
 It only shows: nothing on the sites can be started or changed from here.
 
 == Changelog ==
+
+= 0.8.0 =
+* A page without logging in: the Overview and the plugins' sites at an address of the centre's site (say /monitor/), behind a password, for those without an account there. Turn it on under Settings → Page without logging in. Only to look at: no events, no report, no search of a plugin's sites, and a site's address is text, not a link. Search engines do not see it. A visit lasts 12 hours; after five wrong passwords one waits 15 minutes; a new password logs everyone out. Users who see the centre in the admin need no password there.
+* Settings come in tabs: Language, Access, History, Page without logging in, Connection and Help. Each tab saves only its own settings.
+* The Overview shows 20 plugins a page, with page numbers above and below the cards. The search stays from page to page.
 
 = 0.7.0 =
 * Your plugins come from GitHub by themselves, before any site has them: once an hour the centre looks through the account's public repositories, and one whose latest release has an update.json is a plugin. Its card says "On 0 sites" until a site reports it.

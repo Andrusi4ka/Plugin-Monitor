@@ -28,7 +28,7 @@ class Plugin_Monitor_Site_Order {
 		return array(
 			'orderby' => in_array( $orderby, self::COLUMNS, true ) ? $orderby : '',
 			'order'   => 'desc' === $order ? 'desc' : 'asc',
-			's'       => plugin_monitor_query_value( 's' ),
+			's'       => Plugin_Monitor_Public::active() ? '' : plugin_monitor_query_value( 's' ),
 		);
 	}
 

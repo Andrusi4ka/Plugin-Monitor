@@ -77,7 +77,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</tr>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">Settings</span></td>
-					<td>Language, Access (which roles see the centre), History (how many months to keep events, 12 at first), Connection (the address file and the public key) and this help. Administrators only.</td>
+					<td>Language, Access (which roles see the centre), History (how many months to keep events, 12 at first), Page without logging in, Connection (the address file and the public key) and this help. Administrators only.</td>
+				</tr>
+				<tr>
+					<td><span class="plugin-monitor-help__ui">Page without logging in</span></td>
+					<td>The same Overview and plugins' pages (not the Events) at an address of this site, for those without an account here (a client, a colleague), behind a password. Turned on in <span class="plugin-monitor-help__ui">Settings → Page without logging in</span>: an address (say <code>monitor</code>) and a password of at least 8 characters. Only to look at: without the report, the search of a plugin's sites and the admin's bars. Search engines do not see it. Whoever gives the password sees the pages for 12 hours; after five wrong passwords from one address, it waits 15 minutes. A new password logs out everyone who gave the old one. Users who see the centre in the admin need no password there.</td>
 				</tr>
 			</tbody>
 		</table>

@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $tag = empty( $form ) ? 'div' : 'form';
 ?>
-<<?php echo esc_html( $tag ); ?> class="plugin-monitor-search" role="search"<?php echo empty( $form ) ? '' : ' method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '"'; ?>>
+<<?php echo esc_html( $tag ); ?> class="plugin-monitor-search" role="search"<?php echo empty( $form ) ? '' : ' method="get" action="' . esc_url( plugin_monitor_form_action() ) . '"'; ?>>
 	<?php foreach ( array_filter( (array) $keep, 'strlen' ) as $name => $kept ) : ?>
 		<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $kept ); ?>">
 	<?php endforeach; ?>

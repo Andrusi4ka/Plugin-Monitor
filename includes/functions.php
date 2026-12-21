@@ -79,19 +79,31 @@ function plugin_monitor_datetime( $time = null ) {
 }
 
 /**
- * The address of one of the plugin's admin pages.
+ * The address of one of the plugin's admin pages; on the page without
+ * logging in, of the same page there.
  *
  * @param string $page Page slug.
  * @param array  $args More query arguments.
  * @return string
  */
 function plugin_monitor_admin_url( $page, $args = array() ) {
-	return add_query_arg( array( 'page' => $page ) + $args, admin_url( 'admin.php' ) );
+	return add_query_arg( array( 'page' => $page ) + $args, plugin_monitor_form_action() );
+}
+
+/**
+ * Where the pages' forms (search, page numbers, filters) go: admin.php, or
+ * the page without logging in when that is shown.
+ *
+ * @return string
+ */
+function plugin_monitor_form_action() {
+	return Plugin_Monitor_Public::active() ? Plugin_Monitor_Public::url() : admin_url( 'admin.php' );
 }
 
 /**
  * A site's address as a link to its events: the address goes into the
- * search of Events, so it can be cleared or changed there.
+ * search of Events, so it can be cleared or changed there. On the page
+ * without logging in, only the address, as text.
  *
  * @param string $url    Site.
  * @param int    $plugin Only this plugin's events; 0 for all.
@@ -99,6 +111,9 @@ function plugin_monitor_admin_url( $page, $args = array() ) {
  */
 function plugin_monitor_site_link( $url, $plugin = 0 ) {
 	$host = Plugin_Monitor_Labels::host( $url );
+	if ( Plugin_Monitor_Public::active() ) {
+		return esc_html( $host );
+	}
 	$args = array_filter( array( 's' => $host, 'plugin' => (int) $plugin ) );
 	return '<a href="' . esc_url( plugin_monitor_admin_url( Plugin_Monitor_Events_Page::SLUG, $args ) ) . '">' . esc_html( $host ) . '</a>';
 }

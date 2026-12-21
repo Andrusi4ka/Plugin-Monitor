@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Monitor in the left menu: our plugins as cards, with a search. A
+ * Plugin Monitor in the left menu: our plugins as cards, 20 a page, with a search. A
  * card leads to the plugin's own page: the sites it is on, the version each
  * runs and whether it needs an update, sorted as one chooses, 50 a page.
  *
@@ -14,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Plugin_Monitor_Overview_Page {
 
 	const SLUG = 'plugin-monitor';
+
+	/** Cards on a page of the overview: whole rows of 4 or 5. */
+	const CARDS_PER_PAGE = 20;
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 9 );
@@ -51,8 +54,11 @@ class Plugin_Monitor_Overview_Page {
 	}
 
 	private static function plugins() {
-		$search = plugin_monitor_query_value( 's' );
-		plugin_monitor_view( 'overview-page', array( 'plugins' => Plugin_Monitor_Plugins::cards( $search ), 'search' => $search ) );
+		$search  = plugin_monitor_query_value( 's' );
+		$plugins = Plugin_Monitor_Plugins::cards( $search );
+		require_once PLUGIN_MONITOR_DIR . 'includes/class-plugin-monitor-site-pages.php';
+		$pages   = new Plugin_Monitor_Site_Pages( count( $plugins ), self::CARDS_PER_PAGE );
+		plugin_monitor_view( 'overview-page', array( 'plugins' => $pages->slice( $plugins ), 'search' => $search, 'pages' => $pages ) );
 	}
 
 	/**

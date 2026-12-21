@@ -8,6 +8,7 @@ Shows on which sites your own WordPress plugins are installed, which versions th
 - **A plugin's sites**: every site it is on, the version it runs there and since when; marked when it needs an update, is not active, when the site is out of contact, or others than administrators may use it. Those that need an update come first.
 - **Report**: every site with your plugins on it, their versions and whether they are active, as an Excel file to download. Useful before the centre moves or changes.
 - **Events**: what was installed, activated, updated, deactivated or deleted, when, and by which role.
+- **Page without logging in**: the overview and the plugins' sites at an address of the site, behind a password, for those without an account there. Only to look at: no events, no report, no search of a plugin's sites, a site's address as text; search engines do not see it.
 
 It only shows. Nothing on the sites can be started or changed from here, and the centre asks no site: it waits for the sites to report. From GitHub it only reads which plugins there are and what their latest releases say of them.
 
@@ -34,7 +35,7 @@ Keep a backup of the site's database: the secret key is only there, and the beac
 
 ## Settings
 
-Under **Plugin Monitor → Settings**, choose which roles may see the plugins, their sites and the history, and how long events are kept. Every user also chooses the plugin's language there: English, Ukrainian, or the same as WordPress. Only administrators change settings.
+Under **Plugin Monitor → Settings**, choose which roles may see the plugins, their sites and the history, and how long events are kept. Under **Page without logging in**, give an address and a password to show the centre to those without an account: a visit lasts 12 hours, five wrong passwords wait 15 minutes, a new password logs everyone out. Every user also chooses the plugin's language there: English, Ukrainian, or the same as WordPress. Only administrators change settings.
 
 ## What is stored
 

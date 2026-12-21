@@ -33,20 +33,22 @@ $sortable = array(
 	<h1><?php echo esc_html( $plugin->name ); ?></h1>
 	<div class="plugin-monitor-toolbar">
 		<?php
-		plugin_monitor_view(
-			'search-box',
-			array(
-				'label' => __( 'Search sites', 'plugin-monitor' ),
-				'value' => $chosen['s'],
-				'keep'  => array(
-					'page'    => Plugin_Monitor_Overview_Page::SLUG,
-					'plugin'  => (int) $plugin->id,
-					'orderby' => $chosen['orderby'],
-					'order'   => $chosen['orderby'] ? $chosen['order'] : '',
-				),
-				'form'  => true,
-			)
-		);
+		if ( ! Plugin_Monitor_Public::active() ) { // The page without logging in has no search of the sites.
+			plugin_monitor_view(
+				'search-box',
+				array(
+					'label' => __( 'Search sites', 'plugin-monitor' ),
+					'value' => $chosen['s'],
+					'keep'  => array(
+						'page'    => Plugin_Monitor_Overview_Page::SLUG,
+						'plugin'  => (int) $plugin->id,
+						'orderby' => $chosen['orderby'],
+						'order'   => $chosen['orderby'] ? $chosen['order'] : '',
+					),
+					'form'  => true,
+				)
+			);
+		}
 		?>
 		<?php $pages->nav( 'top' ); ?>
 	</div>
