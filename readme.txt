@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.9.0
+Stable tag: 0.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,10 @@ activated, updated, deactivated or deleted.
 It only shows: nothing on the sites can be started or changed from here.
 
 == Changelog ==
+
+= 0.9.1 =
+* Alerts show the plugin's icon (its letter when it has none), as on the Overview.
+* Under the alerts, "And N more" and "Close all" no longer sit on a white panel.
 
 = 0.9.0 =
 * Alerts: on the plugin's admin pages, cards in the bottom right corner tell what sites installed, updated or deleted. Each card closes with ×, or all at once; a closed one does not come again. Each user has their own; the first time they show the last 7 days. Only for those who see the centre, not on the page without logging in.

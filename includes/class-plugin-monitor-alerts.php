@@ -72,6 +72,7 @@ class Plugin_Monitor_Alerts {
 			return;
 		}
 		plugin_monitor_enqueue_style( 'alerts' );
+		plugin_monitor_enqueue_script( 'icons' );
 		$handle = plugin_monitor_enqueue_script( 'alerts' );
 		wp_localize_script(
 			$handle,
@@ -103,7 +104,7 @@ class Plugin_Monitor_Alerts {
 		$types  = implode( ', ', array_fill( 0, count( self::TYPES ), '%s' ) );
 		$events = $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT e.*, s.url, p.name AS plugin_name FROM ' . Plugin_Monitor_Schema::table( 'events' ) . ' e JOIN ' . Plugin_Monitor_Schema::table( 'sites' ) . ' s ON s.id = e.site_id LEFT JOIN ' . Plugin_Monitor_Schema::table( 'plugins' ) . " p ON p.id = e.plugin_id WHERE e.id > %d AND e.type IN ({$types}) ORDER BY e.id DESC LIMIT 200", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders -- the placeholders are made above.
+				'SELECT e.*, s.url, p.name AS plugin_name, p.slug AS plugin_slug, p.repository, p.info_version FROM ' . Plugin_Monitor_Schema::table( 'events' ) . ' e JOIN ' . Plugin_Monitor_Schema::table( 'sites' ) . ' s ON s.id = e.site_id LEFT JOIN ' . Plugin_Monitor_Schema::table( 'plugins' ) . " p ON p.id = e.plugin_id WHERE e.id > %d AND e.type IN ({$types}) ORDER BY e.id DESC LIMIT 200", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders -- the placeholders are made above.
 				array_merge( array( $from ), self::TYPES )
 			)
 		);

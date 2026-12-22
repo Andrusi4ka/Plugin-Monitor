@@ -100,6 +100,7 @@ class Test_Plugin_Monitor_Alerts extends Plugin_Monitor_TestCase {
 		$this->assertStringContainsString( 'Updated: Success Screens 1.2.0 → 1.3.0', $html );
 		$this->assertStringContainsString( 'klient.no', $html );
 		$this->assertStringNotContainsString( '<a ', $html );
+		$this->assertStringContainsString( 'class="plugin-monitor-icon"', $html, 'the plugin\'s icon, its letter at first' );
 		set_current_screen( 'dashboard' );
 		$this->assertSame( '', get_echo( array( 'Plugin_Monitor_Alerts', 'render' ) ), 'only on the plugin\'s pages' );
 	}
