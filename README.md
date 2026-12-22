@@ -35,7 +35,7 @@ Keep a backup of the site's database: the secret key is only there, and the beac
 
 ## Settings
 
-Under **Plugin Monitor → Settings**, choose which roles may see the plugins, their sites and the history, and how long events are kept. Under **Page without logging in**, give an address and a password to show the centre to those without an account: a visit lasts 12 hours, five wrong passwords wait 15 minutes, a new password logs everyone out. Every user also chooses the plugin's language there: English, Ukrainian, or the same as WordPress. Only administrators change settings.
+Under **Plugin Monitor → Settings**, choose which roles may see the plugins, their sites and the history, how long events are kept, and whether the alerts about new events show (under **Alerts**). Under **Page without logging in**, give an address and a password to show the centre to those without an account: a visit lasts 12 hours, five wrong passwords wait 15 minutes, a new password logs everyone out. Every user also chooses the plugin's language there: English, Ukrainian, or the same as WordPress. Only administrators change settings.
 
 ## What is stored
 

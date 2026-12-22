@@ -29,8 +29,11 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	// Plugin Update Checker's notes.
 	delete_site_option( 'external_updates-plugin-monitor' );
 
-	// Per user: the version whose "What's new" they have seen, and the language.
+	// Per user: the version whose "What's new" they have seen, the language, and
+	// which alerts they closed.
 	delete_metadata( 'user', 0, 'plugin_monitor_seen_version', '', true );
+	delete_metadata( 'user', 0, 'plugin_monitor_alerts_from', '', true );
+	delete_metadata( 'user', 0, 'plugin_monitor_alerts_closed', '', true );
 	delete_metadata( 'user', 0, 'plugin_monitor_language', '', true );
 
 	if ( ! is_multisite() ) {

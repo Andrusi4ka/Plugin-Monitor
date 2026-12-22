@@ -122,6 +122,9 @@ return array(
 		'Keep events for' => 'Зберігати події',
 		'months' => 'міс.',
 		'Older events are deleted once a day.' => 'Старіші події видаляються раз на день.',
+		'Alerts' => 'Сповіщення',
+		'Show alerts' => 'Показувати сповіщення',
+		'On the plugin\'s pages, cards in the corner tell what sites installed, updated or deleted since the last visit. Off, they show to no one.' => 'На сторінках плагіна картки в кутку показують, що сайти встановили, оновили або видалили після останнього візиту. Вимкнені, вони не показуються нікому.',
 		'Connection' => 'Зв’язок',
 		'Address file for GitHub' => 'Файл адреси для GitHub',
 		'Tells your plugins where to report. Put this text in the address file again whenever this site moves to another address.' => 'Вказує вашим плагінам, куди звітувати. Якщо цей сайт переїде на іншу адресу, знову вставте цей текст у файл адреси.',
@@ -142,6 +145,11 @@ return array(
 		'See what\'s new' => 'Переглянути, що нового',
 		'Close' => 'Закрити',
 		'Got it' => 'Зрозуміло',
+
+		// Alerts.
+		'New events' => 'Нові події',
+		'Close all' => 'Закрити всі',
+		"And %d more\0And %d more" => "І ще %d\0І ще %d\0І ще %d",
 
 		// The page without logging in.
 		'Page without logging in' => 'Сторінка без входу',

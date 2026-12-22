@@ -1,0 +1,105 @@
+/* Plugin Monitor: alerts in the bottom right corner (views/alerts.php). The
+   colour says what happened: installed green, updated blue, deleted red. */
+.plugin-monitor-alerts {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 9990;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 360px;
+	max-width: calc(100vw - 40px);
+	max-height: calc(100vh - 80px);
+	overflow-y: auto;
+}
+
+/* A solid colour with white text: seen at once over any page. The colours
+   are WordPress's own, dark enough for white text (contrast 4.5:1 or more). */
+.plugin-monitor-alert {
+	position: relative;
+	padding: 12px 40px 12px 16px;
+	border-radius: 6px;
+	background: #2271b1;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+	color: #fff;
+	font-size: 14px;
+	animation: plugin-monitor-alert-in 0.25s ease-out;
+}
+
+.plugin-monitor-alert--installed {
+	background: #007017;
+}
+
+.plugin-monitor-alert--deleted {
+	background: #b32d2e;
+}
+
+.plugin-monitor-alert p {
+	margin: 0;
+	font-size: inherit;
+	line-height: 1.4;
+}
+
+.plugin-monitor-alert__what {
+	font-weight: 600;
+}
+
+.plugin-monitor-alert__where {
+	margin-top: 4px;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 13px;
+}
+
+.plugin-monitor-alert__close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: #fff;
+	font-size: 20px;
+	line-height: 26px;
+	cursor: pointer;
+}
+
+.plugin-monitor-alert__close:hover,
+.plugin-monitor-alert__close:focus {
+	background: rgba(255, 255, 255, 0.2);
+	outline: 2px solid #fff;
+	outline-offset: 0;
+}
+
+.plugin-monitor-alerts__footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+	font-size: 13px;
+}
+
+.plugin-monitor-alerts__footer span {
+	margin-right: auto;
+	color: #50575e;
+}
+
+@keyframes plugin-monitor-alert-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.plugin-monitor-alert {
+		animation: none;
+	}
+}

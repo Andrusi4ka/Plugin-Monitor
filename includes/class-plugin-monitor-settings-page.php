@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Monitor → Settings, one tab each: the user's language, roles, the
- * history's length, the page without logging in, the centre's address for
+ * history's length, the alerts, the page without logging in, the centre's address for
  * GitHub, and the help. Site managers only.
  *
  * Each tab with a form saves only its own options (a group of its own):
@@ -23,6 +23,7 @@ class Plugin_Monitor_Settings_Page {
 		'language' => 'settings-language',
 		'access'   => 'settings-roles',
 		'history'  => 'settings-history',
+		'alerts'   => 'settings-alerts',
 		'public'   => 'settings-public',
 	);
 
@@ -51,6 +52,7 @@ class Plugin_Monitor_Settings_Page {
 		register_setting( self::group( 'language' ), Plugin_Monitor_Language::KEY, $language );
 		register_setting( self::group( 'access' ), Plugin_Monitor_Roles::OPTION, $roles );
 		register_setting( self::group( 'history' ), Plugin_Monitor_Settings::RETENTION, $retention );
+		register_setting( self::group( 'alerts' ), Plugin_Monitor_Alerts::OPTION, array( 'type' => 'integer', 'sanitize_callback' => array( 'Plugin_Monitor_Alerts', 'sanitize_on' ), 'default' => 1 ) );
 		register_setting( self::group( 'public' ), Plugin_Monitor_Public::PATH, array( 'type' => 'string', 'sanitize_callback' => array( 'Plugin_Monitor_Public', 'sanitize_path' ), 'default' => '' ) );
 		register_setting( self::group( 'public' ), Plugin_Monitor_Public_Access::PASSWORD, array( 'sanitize_callback' => array( 'Plugin_Monitor_Public_Access', 'sanitize' ), 'default' => '' ) );
 	}
@@ -108,6 +110,7 @@ class Plugin_Monitor_Settings_Page {
 			'language'   => __( 'Language', 'plugin-monitor' ),
 			'access'     => __( 'Access', 'plugin-monitor' ),
 			'history'    => __( 'History', 'plugin-monitor' ),
+			'alerts'     => __( 'Alerts', 'plugin-monitor' ),
 			'public'     => __( 'Page without logging in', 'plugin-monitor' ),
 			'connection' => __( 'Connection', 'plugin-monitor' ),
 			'help'       => __( 'Help', 'plugin-monitor' ),

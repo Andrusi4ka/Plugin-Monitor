@@ -77,7 +77,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</tr>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">Settings</span></td>
-					<td>Language, Access (which roles see the centre), History (how many months to keep events, 12 at first), Page without logging in, Connection (the address file and the public key) and this help. Administrators only.</td>
+					<td>Language, Access (which roles see the centre), History (how many months to keep events, 12 at first), Alerts (on or off for everyone), Page without logging in, Connection (the address file and the public key) and this help. Administrators only.</td>
 				</tr>
 				<tr>
 					<td><span class="plugin-monitor-help__ui">Page without logging in</span></td>
